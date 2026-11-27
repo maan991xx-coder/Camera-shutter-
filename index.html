@@ -12,22 +12,28 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--cream);color:var(--ink);font-family:"Thmanyah",Georgia,serif;line-height:1.7;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:720px;margin:0 auto;padding:16px 16px 48px}
-header{display:flex;align-items:center;justify-content:space-between;padding:6px 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.wrap{max-width:720px;margin:0 auto;padding:12px 16px 48px}
+header{display:flex;align-items:center;justify-content:space-between;padding:6px 0 10px}
 .mark{font-family:"Didot","Bodoni 72","Playfair Display",Georgia,serif;font-size:28px;color:var(--wine);letter-spacing:.5px;direction:ltr}
 .mark i{font-style:normal;color:var(--gold)}
 .tag{font-size:13px;color:var(--mute)}
-h1{font-size:26px;margin:4px 0 6px;color:var(--wine)}
-p.lead{margin:0 0 18px;color:var(--mute)}
+nav.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;background:var(--cream);padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+nav.tabs button{flex:1;appearance:none;border:1.5px solid var(--wine);background:transparent;color:var(--wine);border-radius:12px;padding:9px 4px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+nav.tabs button.on{background:var(--wine);color:#fff}
+.tab{display:none}.tab.on{display:block}
+h1{font-size:22px;margin:0 0 4px;color:var(--wine)}
+h3{color:var(--wine);margin:18px 0 6px}
+h4{margin:10px 0 4px}
+p.lead{margin:0 0 14px;color:var(--mute)}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
 .card h2{font-size:18px;margin:0 0 8px;color:var(--wine)}
 a.btn{text-decoration:none}
-.btn{appearance:none;border:0;border-radius:14px;padding:14px 16px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.3}
-.btn small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.btn{appearance:none;border:0;border-radius:14px;padding:13px 14px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.3}
 .btn.primary{background:var(--wine);color:#fff}
 .btn.primary:active{background:var(--wine2)}
 .btn.ghost{background:transparent;color:var(--wine);border:1.5px solid var(--wine)}
 .btn.gold{background:var(--gold);color:var(--ink)}
+.btn.sm{padding:8px 10px;font-size:14px;border-radius:10px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:10px}
 .row>*{flex:1}
@@ -42,13 +48,12 @@ a.btn{text-decoration:none}
 .chip{background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px}
 .chip.good{background:rgba(46,110,64,.85)}
 .chip.bad{background:rgba(150,60,30,.85)}
+.chip.live{background:rgba(107,30,43,.9)}
 .levelbar{position:absolute;left:50%;top:50%;width:46%;height:2px;background:rgba(255,255,255,.8);transform:translate(-50%,-50%);pointer-events:none;display:none;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
-.levelbar.on{display:block}
-.levelbar.good{background:#7CE08F}
-.guide{position:absolute;bottom:10px;inset-inline:10px;background:rgba(107,30,43,.88);color:#fff;border-radius:12px;padding:8px 12px;font-size:15px;display:none;text-align:center}
-.guide.on{display:block}
+.levelbar.on{display:block}.levelbar.good{background:#7CE08F}
+.guide{position:absolute;bottom:10px;inset-inline:10px;background:rgba(107,30,43,.88);color:#fff;border-radius:12px;padding:8px 12px;font-size:15px;text-align:center}
 .guide.good{background:rgba(46,110,64,.92)}
-.scanbar{position:absolute;left:0;bottom:0;height:5px;background:var(--gold);width:0}
+.guide.off{display:none}
 .count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:110px;color:#fff;font-weight:700;text-shadow:0 4px 30px rgba(0,0,0,.5);background:rgba(107,30,43,.25)}
 .count.on{display:flex}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
@@ -56,25 +61,45 @@ a.btn{text-decoration:none}
 .status.ok{background:#E3EFE5;color:#244a2f}
 .status.warn{background:#F6E5DA;color:#6d3416}
 .opts{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-.opts label{flex:1;min-width:140px;font-size:13px;color:var(--mute)}
-.opts select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.opts label{flex:1;min-width:120px;font-size:13px;color:var(--mute)}
+select,input[type=url],input[type=text]{width:100%;font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.plan-head{display:flex;justify-content:space-between;align-items:center;margin:4px 0 6px;font-weight:700;color:var(--wine)}
+.targets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.targets button{position:relative;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#ddd;aspect-ratio:3/4;cursor:pointer}
+.targets button img{width:100%;height:100%;object-fit:cover;display:block}
+.targets button span{position:absolute;top:4px;right:4px;background:var(--wine);color:#fff;border-radius:99px;font-size:12px;min-width:20px;padding:0 6px;font-weight:700}
+.targets button.active{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.targets button.done::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;background:rgba(46,110,64,.55)}
+.targets .empty{border:1.5px dashed var(--line);border-radius:10px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:12px;text-align:center;padding:4px}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin:10px 0}
 .thumbs figure{margin:0;text-align:center;font-size:11px;color:var(--mute);direction:ltr}
 .thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;background:#ddd}
 .bar{height:10px;border-radius:99px;background:#E6DCCB;overflow:hidden;margin:10px 0}
 .bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--wine));transition:width .2s}
-.result img{width:100%;border-radius:14px;display:block;margin-bottom:12px}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.compare figure{margin:0;font-size:13px;color:var(--mute);text-align:center}
-.compare img{width:100%;border-radius:10px;display:block}
-.best{display:flex;gap:10px;align-items:center;margin:8px 0 10px;font-size:14px}
-.best img{width:72px;border-radius:8px}
+.gallery .res{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.gallery .res:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.gallery img{width:100%;border-radius:12px;display:block;margin-bottom:8px}
+.gallery .cap{font-size:14px;color:var(--mute);margin-bottom:6px}
+.drop{border:2px dashed var(--wine);border-radius:16px;padding:22px 14px;text-align:center;cursor:pointer;background:#fff8}
+.drop b{display:block;color:var(--wine);font-size:18px}
+.drop input{display:none}
+.groups{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.group{display:flex;gap:4px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;overflow-x:auto}
+.group b{white-space:nowrap;font-size:13px;color:var(--wine);margin-inline-end:4px}
+.group img{height:52px;border-radius:6px}
+.sp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sp label{display:flex;gap:8px;align-items:center;font-size:16px}
+.sp select{width:70px}
+.room-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}
+.room-card ol,ol.route{margin:6px 0 0;padding-inline-start:22px;list-style:arabic-indic}
+.room-card li{margin:4px 0}
+svg.room{width:100%;max-width:360px;display:block;margin:4px auto}
+svg.flow{width:100%;display:block;margin:6px 0}
+ol.route li{margin:5px 0}
 .hidden{display:none!important}
 ul.tips{margin:0;padding-inline-start:20px}
 ul.tips li{margin:3px 0}
 .small{font-size:13px;color:var(--mute)}
-label.file{display:block}
-label.file input{display:none}
 footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
 </style>
 </head>
@@ -82,73 +107,94 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
 <div class="wrap">
   <header>
     <div class="mark">Bella<i>v</i>ista</div>
-    <div class="tag">تصوير HDR من الجوال</div>
+    <div class="tag">تصوير عقارات HDR</div>
   </header>
+  <nav class="tabs">
+    <button data-tab="tabCam" class="on">📷 تصوير</button>
+    <button data-tab="tabMerge">🖼️ دمج صور</button>
+    <button data-tab="tabPlan">🗺️ خطة التصوير</button>
+  </nav>
 
-  <h1>صورة وحدة واضحة… من عدة إضاءات</h1>
-  <p class="lead">اضغط <b>تحليل</b> عشان نلقى لك أفضل زاوية، وبعدها <b>تصوير</b>: يعدّ ٥ ثواني، ويلتقط صور من الأفتح للأغمق (وحدة منها عادية)، ويدمجها في صورة وحدة تبيّن الظل والشمس مع بعض.</p>
+  <!-- ================= CAMERA ================= -->
+  <section class="tab on" id="tabCam">
+    <div class="card">
+      <div id="camIntro">
+        <h1>تصوير مع تحليل مباشر</h1>
+        <p class="lead">أول ما تفتح الكاميرا يبدأ التحليل وما يوقف: لف بالجوال ببطء على المكان كله، وهو يختار لك أفضل اللقطات اللي تغطي المكان. بعدها تختار كل لقطة، ترجع لها، وتصوّرها HDR.</p>
+        <ul class="tips">
+          <li>حط الجوال على ترايبود وقت التصوير، على ارتفاع الصدر.</li>
+          <li>شغّل كل الأنوار وافتح الستائر قبل.</li>
+        </ul>
+        <div style="height:12px"></div>
+        <button class="btn primary" id="openCam">افتح الكاميرا</button>
+      </div>
 
-  <section class="card" id="camCard">
-    <h2>١. التصوير بالكاميرا</h2>
-    <div id="camIntro">
-      <ul class="tips">
-        <li>حط الجوال على ترايبود، على ارتفاع الصدر تقريباً.</li>
-        <li>شغّل كل أنوار المكان وافتح الستائر.</li>
-        <li>لا تلمس الجوال وقت التصوير (حوالي ١٢ ثانية).</li>
-      </ul>
+      <div id="camLive" class="hidden">
+        <div id="capStatus" class="status">جاري فحص الكاميرا…</div>
+        <div class="opts">
+          <label id="lensWrap" class="hidden">العدسة<select id="lens"></select></label>
+          <label>لقطات المكان<select id="want"><option value="5" selected>٥ لقطات</option><option value="7">٧ لقطات</option><option value="8">٨ لقطات</option></select></label>
+          <label>إضاءات كل لقطة<select id="shots"><option value="5">٥</option><option value="7" selected>٧</option><option value="9">٩</option></select></label>
+        </div>
+        <div class="stage" id="stage">
+          <video id="video" playsinline muted autoplay></video>
+          <img class="ghost" id="ghost" alt="">
+          <div class="grid3"></div>
+          <div class="levelbar" id="levelbar"></div>
+          <div class="hud"><span class="chip live" id="chipLive">● تحليل</span><span class="chip" id="chipSteady">…</span><span class="chip hidden" id="chipLevel"></span><span class="chip hidden" id="chipMatch"></span></div>
+          <div class="guide" id="guide">لف بالجوال ببطء على المكان كله…</div>
+          <div class="count" id="count">٥</div>
+          <div class="flash" id="flash"></div>
+        </div>
+
+        <div class="plan-head"><span id="planTitle">اللقطات المقترحة</span><button class="btn ghost sm" id="reset" style="width:auto">تحليل من جديد</button></div>
+        <div class="targets" id="targets"></div>
+        <p class="small" style="margin:-4px 0 10px">اضغط على لقطة عشان تروح لها (تطلع باهتة فوق الكاميرا)، وبعدين اضغط تصوير.</p>
+        <button class="btn primary" id="shoot">📸 تصوير HDR</button>
+        <div class="thumbs hidden" id="thumbs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MERGE ================= -->
+  <section class="tab" id="tabMerge">
+    <div class="card">
+      <h1>دمج صور جاهزة</h1>
+      <p class="lead">ارفع صور الكاميرا (JPG) كلها مرة وحدة، حتى لو كذا لقطة. الموقع يفصل كل لقطة لحالها، ويدمج إضاءاتها في صورة وحدة.</p>
+      <label class="drop" id="drop"><b>➕ اختر الصور أو اسحبها هنا</b><span class="small">JPG أو PNG. ملفات RAW (.CR2) ما تنفع هنا.</span><input type="file" id="files" accept="image/jpeg,image/png,image/webp,image/heic" multiple></label>
+      <div class="opts" style="margin-top:12px">
+        <label>طريقة الفصل<select id="grouping"><option value="auto" selected>تلقائي (يفصل اللقطات)</option><option value="one">كل الصور لقطة وحدة</option><option value="n3">كل ٣ صور لقطة</option><option value="n6">كل ٦ صور لقطة</option></select></label>
+        <label>الدقة<select id="res"><option value="2000" selected>عادية (أسرع)</option><option value="3000">عالية</option><option value="4000">عالية جداً (كمبيوتر)</option></select></label>
+      </div>
+      <div id="mergeStatus" class="status hidden"></div>
+      <div class="groups" id="groups"></div>
+      <button class="btn primary hidden" id="mergeGo">ادمج الكل</button>
+    </div>
+  </section>
+
+  <!-- ================= PLAN ================= -->
+  <section class="tab" id="tabPlan">
+    <div class="card">
+      <h1>خطة التصوير</h1>
+      <p class="lead">اختر المساحات اللي في المكان، وتطلع لك خطة جاهزة: كل غرفة من وين تصورها (مع رسمة)، ومسار فيديو ون شوت من أول المكان لآخره.</p>
+      <div id="planSpaces"></div>
       <div style="height:12px"></div>
-      <button class="btn primary" id="openCam">افتح الكاميرا</button>
+      <button class="btn primary" id="planBuild">طلّع الخطة</button>
     </div>
-
-    <div id="camLive" class="hidden">
-      <div id="capStatus" class="status">جاري فحص الكاميرا…</div>
-      <div class="opts">
-        <label id="lensWrap" class="hidden">العدسة<select id="lens"></select></label>
-        <label>عدد اللقطات<select id="shots"><option value="5">٥ لقطات</option><option value="7" selected>٧ لقطات</option><option value="9">٩ لقطات</option></select></label>
-      </div>
-      <div class="stage" id="stage">
-        <video id="video" playsinline muted autoplay></video>
-        <img class="ghost" id="ghost" alt="">
-        <div class="grid3"></div>
-        <div class="levelbar" id="levelbar"></div>
-        <div class="hud"><span class="chip" id="chipSteady">…</span><span class="chip hidden" id="chipLevel"></span><span class="chip hidden" id="chipMatch"></span></div>
-        <div class="guide" id="guide"></div>
-        <div class="scanbar" id="scanbar"></div>
-        <div class="count" id="count">٥</div>
-        <div class="flash" id="flash"></div>
-      </div>
-      <div id="bestBox" class="best hidden"><img id="bestImg" alt="أفضل زاوية"><div id="bestText"></div></div>
-      <div class="row">
-        <button class="btn ghost" id="analyze">تحليل<small>Analyze</small></button>
-        <button class="btn primary" id="shoot">تصوير<small>Take Photo</small></button>
-      </div>
-      <div class="thumbs hidden" id="thumbs"></div>
-    </div>
+    <div class="card" id="planOutCard"><div id="planOut"><p class="small">الخطة بتطلع هنا.</p></div></div>
   </section>
 
-  <section class="card" id="upCard">
-    <h2>٢. أو ارفع صور جاهزة</h2>
-    <p class="small" style="margin:0 0 10px">إذا جوالك ما يسمح بالتحكم في الإضاءة (مثل الآيفون)، صوّر نفس اللقطة ٣ إلى ٩ مرات بإضاءات مختلفة من تطبيق الكاميرا (خاصية Bracketing / AEB، أو اسحب الإضاءة يدوياً بين كل صورة) وارفعها هنا.</p>
-    <label class="file"><span class="btn ghost">اختر الصور</span><input type="file" id="files" accept="image/*" multiple></label>
-  </section>
-
+  <!-- ================= SHARED ================= -->
   <section class="card hidden" id="workCard">
     <h2 id="workTitle">جاري الدمج…</h2>
     <div class="bar"><div id="barIn"></div></div>
     <p class="small" id="workNote">الدمج يصير داخل جوالك، ما ينرفع شي لأي مكان.</p>
   </section>
 
-  <section class="card hidden result" id="resCard">
-    <h2>الصورة النهائية</h2>
-    <p class="status warn hidden" id="resWarn"></p>
+  <section class="card hidden gallery" id="resCard">
+    <h2>الصور النهائية</h2>
     <p class="status hidden" id="upState"></p>
-    <img id="resImg" alt="الصورة النهائية بعد الدمج">
-    <div class="compare" id="compare"></div>
-    <div class="row" style="margin-bottom:10px">
-      <a class="btn primary" id="dl" download="bellavista-hdr.jpg">حفظ الصورة</a>
-      <button class="btn gold hidden" id="share">مشاركة</button>
-    </div>
-    <button class="btn ghost" id="again">صورة جديدة</button>
+    <div id="gallery"></div>
   </section>
 
   <section class="card" id="driveCard">
@@ -156,8 +202,8 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
     <div id="driveState" class="status">غير مربوط</div>
     <div id="driveForm">
       <p class="small" style="margin:0 0 8px">الصق رابط الحفظ والرمز (مرة وحدة بس، ينحفظون في هذا الجوال).</p>
-      <input id="driveUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" dir="ltr" style="width:100%;font:inherit;font-size:14px;padding:10px;border-radius:10px;border:1px solid var(--line);margin-bottom:8px">
-      <input id="driveKey" type="text" placeholder="الرمز" dir="ltr" style="width:100%;font:inherit;font-size:14px;padding:10px;border-radius:10px;border:1px solid var(--line);margin-bottom:8px">
+      <input id="driveUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" dir="ltr" style="margin-bottom:8px">
+      <input id="driveKey" type="text" placeholder="الرمز" dir="ltr" style="margin-bottom:8px">
     </div>
     <label class="small" style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="driveRaw"> احفظ اللقطات الأصلية بعد (مو بس الصورة النهائية)</label>
     <div class="row"><button class="btn ghost" id="driveSave">حفظ وتجربة الربط</button><button class="btn ghost hidden" id="driveEdit">تعديل</button></div>
@@ -166,44 +212,48 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
   <footer>Bellavista · 95599934 · 93584113</footer>
 </div>
 
+<script src="plan.js"></script>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
-  var MAX_SIDE = 2000, TIMER = 5, SCAN_MS = 8000;
-  var stream = null, track = null, plan = null, busy = false, resultBlob = null, lastLabels = null;
-  var tilt = null;            // {pitch, roll} in degrees, from the motion sensor
-  var steady = 0, prevSmall = null, bestSmall = null, matchVal = 0;
-
-  function setStatus(text, kind){ var s = $('capStatus'); s.textContent = text; s.className = 'status' + (kind ? ' ' + kind : ''); }
   function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
   function show(id, on){ $(id).classList.toggle('hidden', !on); }
-  function nShots(){ return +$('shots').value; }
+  function fmtEv(v){ v = Math.round(v * 10) / 10; return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v); }
+  var CAM_MAX = 2000, TIMER = 5;
+
+  // ---------- tabs ----------
+  document.querySelectorAll('nav.tabs button').forEach(function(b){
+    b.onclick = function(){
+      document.querySelectorAll('nav.tabs button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on', t.id === b.dataset.tab); });
+    };
+  });
 
   // ---------- motion sensor (level) ----------
-  var motionOn = false;
+  var tilt = null, motionOn = false;
   function startMotion(){
     if (motionOn) return; motionOn = true;
     window.addEventListener('devicemotion', function(e){
       var a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
       var g = Math.sqrt(a.x*a.x + a.y*a.y + a.z*a.z); if (g < 5) return;
       var pitch = Math.asin(Math.max(-1, Math.min(1, a.z / g))) * 180 / Math.PI;
-      var ang = Math.atan2(a.x, a.y) * 180 / Math.PI;           // in-plane angle
-      var roll = ((ang % 90) + 90) % 90; if (roll > 45) roll -= 90; // distance to nearest upright
+      var ang = Math.atan2(a.x, a.y) * 180 / Math.PI;
+      var roll = ((ang % 90) + 90) % 90; if (roll > 45) roll -= 90;
       tilt = { pitch: pitch, roll: roll };
     });
   }
   async function askMotion(){
-    try {
-      if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function') {
-        var r = await DeviceMotionEvent.requestPermission(); if (r !== 'granted') return;
-      }
-    } catch(e) { return; }
+    try { if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function') { if (await DeviceMotionEvent.requestPermission() !== 'granted') return; } } catch(e) { return; }
     startMotion();
   }
 
   // ---------- camera ----------
+  var stream = null, track = null, plan = null, busy = false;
+  function setStatus(text, kind){ var s = $('capStatus'); s.textContent = text; s.className = 'status' + (kind ? ' ' + kind : ''); }
+  function nShots(){ return +$('shots').value; }
+
   async function startStream(deviceId){
     if (stream) stream.getTracks().forEach(function(t){ t.stop(); });
     var v = { width:{ ideal:3840 }, height:{ ideal:2160 } };
@@ -212,37 +262,29 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
     track = stream.getVideoTracks()[0];
     $('video').srcObject = stream;
     await sleep(700);
-    plan = null; describePlan();
+    describePlan();
   }
-
   $('openCam').onclick = async function(){
     askMotion();
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { fail('المتصفح هذا ما يدعم فتح الكاميرا. جرّب Chrome على أندرويد، أو استخدم رفع الصور تحت.'); return; }
-    try { await startStream(); }
-    catch (e) { fail('ما قدرنا نفتح الكاميرا. تأكد إنك سمحت للموقع يستخدم الكاميرا من إعدادات المتصفح.'); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { fail('المتصفح هذا ما يدعم فتح الكاميرا. جرّب Chrome على أندرويد، أو استخدم صفحة "دمج صور".'); return; }
+    try { await startStream(); } catch (e) { fail('ما قدرنا نفتح الكاميرا. تأكد إنك سمحت للموقع يستخدم الكاميرا من إعدادات المتصفح.'); return; }
     show('camIntro', false); show('camLive', true);
-    listLenses();
-    monitor();
+    listLenses(); renderTargets(); liveLoop();
   };
-
+  function fail(msg){ show('camLive', true); show('camIntro', false); setStatus(msg, 'warn'); $('shoot').disabled = true; }
   async function listLenses(){
     try {
       var devs = (await navigator.mediaDevices.enumerateDevices()).filter(function(d){ return d.kind === 'videoinput'; });
       var back = devs.filter(function(d){ return /back|rear|environment|خلف/i.test(d.label); });
       if (back.length < 2) return;
-      var cur = track.getSettings ? track.getSettings().deviceId : '';
-      var sel = $('lens'); sel.innerHTML = '';
+      var cur = track.getSettings ? track.getSettings().deviceId : '', sel = $('lens'); sel.innerHTML = '';
       back.forEach(function(d, i){ var o = document.createElement('option'); o.value = d.deviceId; o.textContent = 'عدسة ' + ar(i + 1) + (/wide|0\.5|ultra/i.test(d.label) ? ' (واسعة)' : ''); if (d.deviceId === cur) o.selected = true; sel.appendChild(o); });
       show('lensWrap', true);
       sel.onchange = async function(){ try { await startStream(sel.value); } catch(e) { setStatus('العدسة هذي ما اشتغلت، اختر غيرها.', 'warn'); } };
     } catch(e) {}
   }
 
-  function fail(msg){ show('camLive', true); show('camIntro', false); setStatus(msg, 'warn'); $('shoot').disabled = true; $('analyze').disabled = true; }
-
-  function round(v, step){ return Math.round(v / step) * step; }
-  // EV list from brightest to darkest: most shots on the bright side (up to the
-  // phone's maximum), one normal (0), then only one or two a little darker.
+  // exposure plan: most shots on the bright side, one normal, 1-2 a little darker
   function evList(hi, lo, n){
     var dark = n >= 7 ? 2 : 1, bright = n - 1 - dark, o = [], i;
     for (i = 0; i < bright; i++) o.push(hi * (bright - i) / bright);
@@ -250,43 +292,30 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
     for (i = 1; i <= dark; i++) o.push(lo * i / dark);
     return o;
   }
-
   function makePlan(n){
     var caps = {}, set = {};
     try { caps = track.getCapabilities ? track.getCapabilities() : {}; } catch(e) {}
     try { set = track.getSettings ? track.getSettings() : {}; } catch(e) {}
     var ec = caps.exposureCompensation, et = caps.exposureTime, modes = caps.exposureMode || [];
-    var p = { mode:'none', vals:[], evs:[], label:'' };
-    // 1) manual shutter: up to +5 EV brighter, only -2 EV darker
     if (et && modes.indexOf('manual') >= 0 && set.exposureTime > 0 && et.max > et.min) {
       var base = set.exposureTime;
-      var want = evList(5, -2, n);
-      p.mode = 'et'; p.base = base;
-      p.vals = want.map(function(ev){ return Math.max(et.min, Math.min(et.max, base * Math.pow(2, ev))); });
-      p.evs = p.vals.map(function(t){ return Math.log2(t / base); });
-      p.label = 'سرعة الغالق يدوي، من ' + fmtEv(p.evs[0]) + ' إلى ' + fmtEv(p.evs[n - 1]);
-      p.fallback = ec && ec.max - ec.min >= 1 ? ec : null;
-      return p;
+      var vals = evList(5, -2, n).map(function(ev){ return Math.max(et.min, Math.min(et.max, base * Math.pow(2, ev))); });
+      var evs = vals.map(function(t){ return Math.log2(t / base); });
+      return { mode:'et', vals:vals, evs:evs, label:'سرعة الغالق يدوي، من ' + fmtEv(evs[0]) + ' إلى ' + fmtEv(evs[n - 1]), fallback: ec && ec.max - ec.min >= 1 ? ec : null };
     }
-    // 2) exposure compensation: use the full range the phone allows
     if (ec && typeof ec.min === 'number' && ec.max - ec.min >= 1) return ecPlan(ec, n);
-    p.vals = new Array(n).fill(0); p.evs = p.vals.slice();
-    return p;
+    var z = new Array(n).fill(0);
+    return { mode:'none', vals:z, evs:z.slice(), label:'' };
   }
   function ecPlan(ec, n){
     var step = ec.step || 0.1;
-    var vals = evList(ec.max, Math.max(ec.min, -1.5), n).map(function(v){ return round(v, step); });
+    var vals = evList(ec.max, Math.max(ec.min, -1.5), n).map(function(v){ return Math.round(v / step) * step; });
     return { mode:'ec', vals:vals, evs:vals, label:'تعويض الإضاءة من ' + fmtEv(vals[0]) + ' إلى ' + fmtEv(vals[n - 1]) };
   }
-  function fmtEv(v){ v = Math.round(v * 10) / 10; return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v); }
-
   function describePlan(){
     plan = makePlan(nShots());
-    if (plan.mode === 'none') {
-      setStatus('جوالك ما يسمح للمتصفح يتحكم في الإضاءة (طبيعي في الآيفون وبعض الأجهزة). التحليل يشتغل، بس الصور بتطلع بنفس الإضاءة. الأفضل تستخدم رفع الصور تحت.', 'warn');
-    } else {
-      setStatus('جوالك يدعم التحكم في الإضاءة ✓ ' + plan.label + ' (وحدة منها عادية).', 'ok');
-    }
+    if (plan.mode === 'none') setStatus('جوالك ما يسمح للمتصفح يتحكم في الإضاءة (طبيعي في الآيفون). التحليل يشتغل عادي، بس الصور بتطلع بنفس الإضاءة. استخدم صفحة "دمج صور" لصور الكاميرا.', 'warn');
+    else setStatus('جوالك يدعم التحكم في الإضاءة ✓ ' + plan.label + ' (وحدة منها عادية).', 'ok');
   }
   $('shots').onchange = function(){ if (track) describePlan(); };
 
@@ -297,7 +326,6 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
       else await track.applyConstraints({ advanced:[{ exposureMode:'manual', exposureTime:plan.vals[i] }] });
       return true;
     } catch (e) {
-      console.warn('applyConstraints', e);
       if (plan.mode === 'et' && plan.fallback) { plan = ecPlan(plan.fallback, nShots()); return applyLevel(i); }
       return false;
     }
@@ -306,25 +334,27 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
     try { await track.applyConstraints({ advanced:[{ exposureMode:'continuous' }] }); } catch (e) {}
     try { if (plan && plan.mode === 'ec') await track.applyConstraints({ advanced:[{ exposureCompensation:0 }] }); } catch (e) {}
   }
-
   function grab(maxSide){
-    var v = $('video'), w = v.videoWidth, h = v.videoHeight;
-    var s = Math.min(1, maxSide / Math.max(w, h));
+    var v = $('video'), w = v.videoWidth, h = v.videoHeight, s = Math.min(1, maxSide / Math.max(w, h));
     var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
     c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
     return c;
   }
 
-  // ---------- live monitor: steadiness, level, match with best angle ----------
+  // ---------- small frames & scoring ----------
   var SW = 64, SH = 48;
   var smallC = document.createElement('canvas'); smallC.width = SW; smallC.height = SH;
   var smallX = smallC.getContext('2d', { willReadFrequently:true });
-  function small(){
-    var v = $('video'); if (!v.videoWidth) return null;
-    smallX.drawImage(v, 0, 0, SW, SH);
+  function grayOf(src){
+    smallX.drawImage(src, 0, 0, SW, SH);
     var d = smallX.getImageData(0, 0, SW, SH).data, g = new Float32Array(SW * SH);
     for (var i = 0, j = 0; i < g.length; i++, j += 4) g[i] = d[j] * .299 + d[j+1] * .587 + d[j+2] * .114;
-    return { g:g, rgba:d };
+    return g;
+  }
+  function gradOf(g){ // gradient magnitude: compares views across different exposures
+    var o = new Float32Array(SW * SH);
+    for (var y = 1; y < SH - 1; y++) for (var x = 1; x < SW - 1; x++) { var i = y * SW + x; o[i] = Math.abs(g[i+1] - g[i-1]) + Math.abs(g[i+SW] - g[i-SW]); }
+    return o;
   }
   function meanAbsDiff(a, b){ var s = 0; for (var i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s / a.length; }
   function ncc(a, b){
@@ -332,145 +362,149 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
     var sab = 0, saa = 0, sbb = 0; for (i = 0; i < n; i++) { var x = a[i] - ma, y = b[i] - mb; sab += x*y; saa += x*x; sbb += y*y; }
     return sab / Math.sqrt(saa * sbb + 1e-6);
   }
-  function chip(id, text, kind){ var c = $(id); c.textContent = text; c.className = 'chip' + (kind ? ' ' + kind : ''); }
-
-  function monitor(){
-    setInterval(function(){
-      var s = small(); if (!s) return;
-      if (prevSmall) { var d = meanAbsDiff(s.g, prevSmall); steady = d; }
-      prevSmall = s.g;
-      chip('chipSteady', steady < 2.2 ? 'ثابت ✓' : 'يتحرك', steady < 2.2 ? 'good' : 'bad');
-      var lv = $('levelbar');
-      if (tilt) {
-        var ok = Math.abs(tilt.roll) < 1.5 && Math.abs(tilt.pitch) < 3;
-        chip('chipLevel', ok ? 'مستوي ✓' : 'مائل ' + ar(Math.round(Math.max(Math.abs(tilt.roll), Math.abs(tilt.pitch)))) + '°', ok ? 'good' : 'bad');
-        $('chipLevel').classList.remove('hidden');
-        lv.classList.add('on'); lv.classList.toggle('good', ok);
-        lv.style.transform = 'translate(-50%,-50%) rotate(' + (-tilt.roll).toFixed(1) + 'deg)';
-      }
-      if (bestSmall && !busy) {
-        matchVal = ncc(s.g, bestSmall);
-        var pct = Math.max(0, Math.round(matchVal * 100));
-        chip('chipMatch', 'تطابق ' + ar(pct) + '٪', matchVal > .85 ? 'good' : '');
-        $('chipMatch').classList.remove('hidden');
-        var gd = $('guide');
-        if (matchVal > .85) { gd.textContent = 'وصلت لأفضل زاوية ✓ ثبّت الجوال واضغط تصوير'; gd.className = 'guide on good'; }
-        else { gd.textContent = 'حرّك الجوال لين تنطبق الصورة الباهتة على المنظر'; gd.className = 'guide on'; }
-      }
-    }, 250);
-  }
-
-  // ---------- Analyze: sweep the room and pick the best angle ----------
-  function frameScore(s){
-    var g = s.g, d = s.rgba, x, y, i;
-    // detail: mean gradient; spread: how evenly detail is spread over a 3x3 grid
-    var cells = new Float32Array(9), tot = 0;
+  function frameScore(g){
+    var cells = new Float32Array(9), tot = 0, x, y, i;
     for (y = 1; y < SH - 1; y++) for (x = 1; x < SW - 1; x++) {
-      i = y * SW + x;
-      var e = Math.abs(g[i+1] - g[i-1]) + Math.abs(g[i+SW] - g[i-SW]);
+      i = y * SW + x; var e = Math.abs(g[i+1] - g[i-1]) + Math.abs(g[i+SW] - g[i-SW]);
       cells[Math.min(2, Math.floor(y * 3 / SH)) * 3 + Math.min(2, Math.floor(x * 3 / SW))] += e; tot += e;
     }
     var D = Math.min(1, tot / ((SW - 2) * (SH - 2)) / 25);
     var H = 0; for (i = 0; i < 9; i++) { var p = cells[i] / (tot + 1e-6); if (p > 0) H -= p * Math.log(p); }
     var S = H / Math.log(9);
-    // light balance: not too much blown-out or pitch-black area
     var hi = 0, lo = 0; for (i = 0; i < g.length; i++) { if (g[i] > 245) hi++; else if (g[i] < 12) lo++; }
     var B = 1 - Math.min(1, (hi + lo) / g.length * 1.5);
-    // level: straight verticals
     var L = tilt ? Math.max(0, 1 - (Math.abs(tilt.roll) + Math.abs(tilt.pitch)) / 20) : 1;
-    return { score:(0.45 * D + 0.35 * S + 0.2 * B) * (0.5 + 0.5 * L), D:D, S:S, B:B };
+    return (0.45 * D + 0.35 * S + 0.2 * B) * (0.5 + 0.5 * L);
   }
+  function chip(id, text, kind){ var c = $(id); c.textContent = text; c.className = 'chip' + (kind ? ' ' + kind : ''); c.classList.remove('hidden'); }
 
-  $('analyze').onclick = async function(){
-    if (busy || !track) return;
-    askMotion();
-    busy = true; $('analyze').disabled = $('shoot').disabled = true;
-    $('ghost').classList.remove('on'); bestSmall = null; $('chipMatch').classList.add('hidden');
-    var gd = $('guide'); gd.className = 'guide on';
-    gd.textContent = 'لف بالجوال ببطء على المكان كله…';
-    var t0 = performance.now(), best = null, bar = $('scanbar');
-    while (performance.now() - t0 < SCAN_MS) {
-      await sleep(180);
-      var s = small(); if (!s) continue;
-      if (steady > 9) continue; // too blurry while moving fast
-      var r = frameScore(s);
-      if (!best || r.score > best.score) { best = r; best.g = s.g; best.img = grab(480).toDataURL('image/jpeg', .7); }
-      bar.style.width = Math.min(100, (performance.now() - t0) / SCAN_MS * 100) + '%';
+  // ---------- live analysis: keeps a pool of distinct good views ----------
+  var pool = [], nextId = 1, active = null, steady = 0, prevG = null, sweepStart = 0, lastKey = '';
+  var DISTINCT = 0.55, POOL_MAX = 24;
+  function want(){ return +$('want').value; }
+  function suggestions(){
+    var locked = pool.filter(function(p){ return p.locked; });
+    var free = pool.filter(function(p){ return !p.locked; }).sort(function(a, b){ return b.score - a.score; });
+    var out = locked.slice();
+    for (var i = 0; i < free.length && out.length < want(); i++) {
+      var ok = out.every(function(o){ return ncc(o.gr, free[i].gr) < DISTINCT; });
+      if (ok) out.push(free[i]);
     }
-    bar.style.width = '0';
-    busy = false; $('analyze').disabled = $('shoot').disabled = false;
-    if (!best) { gd.textContent = 'ما قدرت أحلل، حاول تلف أبطأ.'; return; }
-    bestSmall = best.g;
-    $('ghost').src = best.img; $('ghost').classList.add('on');
-    $('bestImg').src = best.img;
-    var notes = [];
-    notes.push(best.B > .8 ? 'الإضاءة متوازنة' : 'فيها مناطق قوية الضوء أو الظل، الدمج بيصلحها');
-    notes.push(best.S > .8 ? 'المكان معبّي الكادر' : 'جرّب تبعد شوي أو تصور من الزاوية');
-    $('bestText').textContent = 'أفضل زاوية لقيتها. ' + notes.join('، ') + '. رجّع الجوال لها وثبّته.';
-    show('bestBox', true);
+    return out.sort(function(a, b){ return a.id - b.id; });
+  }
+  function renderTargets(){
+    var list = suggestions(), box = $('targets'), done = list.filter(function(p){ return p.done; }).length;
+    var key = list.map(function(p){ return p.id + (p.done ? 'd' : '') + (p === active ? 'a' : '') + p.ver; }).join(',') + '|' + want();
+    $('planTitle').textContent = 'اللقطات المقترحة (' + ar(list.length) + ' من ' + ar(want()) + (done ? '، تم ' + ar(done) : '') + ')';
+    if (key === lastKey) return; lastKey = key;
+    box.innerHTML = '';
+    list.forEach(function(p, i){
+      var b = document.createElement('button'); b.type = 'button';
+      if (p === active) b.className = 'active'; if (p.done) b.classList.add('done');
+      var im = document.createElement('img'); im.src = p.done && p.resultThumb ? p.resultThumb : p.img; im.alt = 'لقطة ' + (i + 1);
+      var n = document.createElement('span'); n.textContent = ar(i + 1);
+      b.appendChild(im); b.appendChild(n);
+      b.onclick = function(){ selectTarget(p); };
+      box.appendChild(b);
+    });
+    for (var k = list.length; k < want(); k++) { var e = document.createElement('div'); e.className = 'empty'; e.textContent = 'لف الكاميرا…'; box.appendChild(e); }
+  }
+  function selectTarget(p){
+    p.locked = true; active = p;
+    $('ghost').src = p.img; $('ghost').classList.add('on');
+    lastKey = ''; renderTargets();
+  }
+  $('want').onchange = function(){ lastKey = ''; renderTargets(); };
+  $('reset').onclick = function(){
+    pool = pool.filter(function(p){ return p.done; }); active = null; $('ghost').classList.remove('on');
+    sweepStart = performance.now(); lastKey = ''; renderTargets();
   };
 
-  // ---------- Take photo ----------
+  function liveLoop(){
+    sweepStart = performance.now();
+    setInterval(function(){
+      var v = $('video'); if (!v.videoWidth || busy) return;
+      var g = grayOf(v);
+      steady = prevG ? meanAbsDiff(g, prevG) : 0; prevG = g;
+      chip('chipSteady', steady < 2.2 ? 'ثابت ✓' : 'يتحرك', steady < 2.2 ? 'good' : 'bad');
+      if (tilt) {
+        var ok = Math.abs(tilt.roll) < 1.5 && Math.abs(tilt.pitch) < 3, lv = $('levelbar');
+        chip('chipLevel', ok ? 'مستوي ✓' : 'مائل ' + ar(Math.round(Math.max(Math.abs(tilt.roll), Math.abs(tilt.pitch)))) + '°', ok ? 'good' : 'bad');
+        lv.classList.add('on'); lv.classList.toggle('good', ok);
+        lv.style.transform = 'translate(-50%,-50%) rotate(' + (-tilt.roll).toFixed(1) + 'deg)';
+      }
+      // 1) keep collecting distinct good views (never stops)
+      if (steady < 6) {
+        var gr = gradOf(g), score = frameScore(g), best = -1, bi = -1;
+        for (var i = 0; i < pool.length; i++) { var c = ncc(gr, pool[i].gr); if (c > best) { best = c; bi = i; } }
+        if (best < DISTINCT) {
+          if (pool.length >= POOL_MAX) {
+            var mi = -1, ms = 9; pool.forEach(function(p, j){ if (!p.locked && p.score < ms) { ms = p.score; mi = j; } });
+            if (mi >= 0 && score > ms) pool.splice(mi, 1); else mi = -2;
+            if (mi !== -2) pool.push({ id:nextId++, ver:0, g:g, gr:gr, score:score, img:grab(480).toDataURL('image/jpeg', .7) });
+          } else pool.push({ id:nextId++, ver:0, g:g, gr:gr, score:score, img:grab(480).toDataURL('image/jpeg', .7) });
+        } else if (!pool[bi].locked && score > pool[bi].score + 0.03 && steady < 3) {
+          var p = pool[bi]; p.g = g; p.gr = gr; p.score = score; p.ver++; p.img = grab(480).toDataURL('image/jpeg', .7);
+        }
+      }
+      renderTargets();
+      // 2) guidance
+      var gd = $('guide'), list = suggestions();
+      if (active && !active.done) {
+        var m = ncc(g, active.g), pct = Math.max(0, Math.round(m * 100));
+        chip('chipMatch', 'تطابق ' + ar(pct) + '٪', m > .85 ? 'good' : '');
+        if (m > .85) { gd.textContent = 'وصلت للقطة ✓ ثبّت الجوال واضغط تصوير'; gd.className = 'guide good'; }
+        else { gd.textContent = 'حرّك الجوال لين تنطبق الصورة الباهتة على المنظر'; gd.className = 'guide'; }
+      } else {
+        $('chipMatch').classList.add('hidden');
+        var secs = (performance.now() - sweepStart) / 1000;
+        if (list.length < want() || secs < 10) { gd.textContent = 'لف بالجوال ببطء على المكان كله… (' + ar(list.length) + ' من ' + ar(want()) + ')'; gd.className = 'guide'; }
+        else { gd.textContent = 'جاهزة ✓ اختر لقطة من تحت وروح لها'; gd.className = 'guide good'; }
+      }
+    }, 250);
+  }
+
+  // ---------- take HDR ----------
   $('shoot').onclick = async function(){
     if (busy || !track) return;
-    if (!plan) describePlan();
-    var n = nShots(); if (plan.vals.length !== n) describePlan();
-    busy = true; $('shoot').disabled = $('analyze').disabled = true;
-    $('ghost').classList.remove('on'); $('guide').className = 'guide';
+    if (!plan || plan.vals.length !== nShots()) describePlan();
+    var n = nShots(), target = active;
+    busy = true; $('shoot').disabled = true; $('chipLive').textContent = '⏸ تصوير';
+    $('ghost').classList.remove('on');
     var cnt = $('count'); cnt.classList.add('on');
     for (var i = TIMER; i > 0; i--) { cnt.textContent = ar(i); await sleep(1000); }
     cnt.classList.remove('on');
     var frames = [], th = $('thumbs'); th.innerHTML = ''; show('thumbs', true);
-    var moved = 0, gd = $('guide'); gd.className = 'guide on';
+    var moved = 0, gd = $('guide'); gd.className = 'guide';
     for (var k = 0; k < n; k++) {
       gd.textContent = 'لقطة ' + ar(k + 1) + ' من ' + ar(n) + ' — لا تحرك الجوال';
       await applyLevel(k);
+      var before = grayOf($('video'));
       await sleep(plan.mode === 'et' ? 650 : 1000);
-      if (steady > 3) moved++;
-      var c = grab(MAX_SIDE); frames.push(c);
+      if (meanAbsDiff(grayOf($('video')), before) > 6 && plan.mode === 'none') moved++;
+      var c = grab(CAM_MAX); frames.push(c);
       var f = $('flash'); f.style.opacity = .5; setTimeout(function(){ f.style.opacity = 0; }, 120);
       var fig = document.createElement('figure'), im = document.createElement('img');
       im.src = c.toDataURL('image/jpeg', .5); fig.appendChild(im);
-      var cap = document.createElement('div'); var ev = plan.evs[k] || 0;
-      cap.textContent = Math.abs(ev) < 0.05 ? 'عادي' : fmtEv(ev); fig.appendChild(cap);
+      var cap = document.createElement('div'), ev = plan.evs[k] || 0; cap.textContent = Math.abs(ev) < 0.05 ? 'عادي' : fmtEv(ev); fig.appendChild(cap);
       th.appendChild(fig);
     }
-    gd.className = 'guide';
     await resetExposure();
-    busy = false; $('shoot').disabled = $('analyze').disabled = false;
     var warn = '';
-    var l0 = meanLum(frames[0]), l1 = meanLum(frames[frames.length - 1]);
-    if (plan.mode !== 'none' && l0 - l1 < 12) warn = 'تنبيه: جوالك ما غيّر الإضاءة فعلياً بين اللقطات، فالنتيجة بتكون قريبة من صورة عادية. جرّب Chrome، أو استخدم رفع الصور.';
-    if (moved >= 2) warn = (warn ? warn + ' ' : '') + 'الجوال تحرك أثناء التصوير، ممكن تطلع الصورة مغبشة. استخدم ترايبود.';
-    lastLabels = plan.evs.map(function(ev){ return Math.abs(ev) < 0.05 ? '0EV' : (ev > 0 ? '+' : '-') + Math.abs(Math.round(ev * 10) / 10) + 'EV'; });
-    runFusion(frames, warn);
+    if (plan.mode !== 'none' && meanLum(frames[0]) - meanLum(frames[frames.length - 1]) < 12) warn = 'جوالك ما غيّر الإضاءة فعلياً بين اللقطات، فالنتيجة قريبة من صورة عادية.';
+    var labels = plan.evs.map(function(ev){ return Math.abs(ev) < 0.05 ? '0EV' : (ev > 0 ? '+' : '-') + Math.abs(Math.round(ev * 10) / 10) + 'EV'; });
+    var list = suggestions(), idx = target ? list.indexOf(target) : -1;
+    var title = idx >= 0 ? 'لقطة ' + ar(idx + 1) : 'لقطة';
+    var res = await fuseCanvases(frames, title, warn, labels);
+    if (target && res) { target.locked = true; target.done = true; target.resultThumb = res.thumb; }
+    // move to next undone suggestion
+    active = null;
+    var next = suggestions().filter(function(p){ return !p.done; })[0];
+    if (next) selectTarget(next);
+    busy = false; $('shoot').disabled = false; $('chipLive').textContent = '● تحليل';
+    lastKey = ''; renderTargets();
   };
 
-  // ---------- upload ----------
-  $('files').onchange = async function(ev){
-    var list = Array.prototype.slice.call(ev.target.files || []);
-    ev.target.value = '';
-    if (list.length < 2) { alert('اختر صورتين على الأقل (الأفضل ٣ إلى ٩).'); return; }
-    if (list.length > 11) list = list.slice(0, 11);
-    var canvases = [];
-    for (var i = 0; i < list.length; i++) canvases.push(await fileToCanvas(list[i]));
-    canvases.sort(function(a, b){ return meanLum(b) - meanLum(a); });
-    lastLabels = null;
-    runFusion(canvases, '');
-  };
-  function fileToCanvas(file){
-    return new Promise(function(res, rej){
-      var url = URL.createObjectURL(file), img = new Image();
-      img.onload = function(){
-        var s = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
-        var c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        URL.revokeObjectURL(url); res(c);
-      };
-      img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('bad image')); };
-      img.src = url;
-    });
-  }
   function meanLum(c){
     var t = document.createElement('canvas'); t.width = 32; t.height = 32;
     var x = t.getContext('2d'); x.drawImage(c, 0, 0, 32, 32);
@@ -479,54 +513,147 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
     return s / 1024;
   }
 
-  // ---------- fusion ----------
-  function runFusion(canvases, warn){
-    var w = canvases[0].width, h = canvases[0].height;
-    var imgs = canvases.map(function(c){
-      if (c.width !== w || c.height !== h) { var t = document.createElement('canvas'); t.width = w; t.height = h; t.getContext('2d').drawImage(c, 0, 0, w, h); c = t; }
-      return c.getContext('2d').getImageData(0, 0, w, h).data;
-    });
-    show('resCard', false); show('workCard', true);
-    $('workTitle').textContent = 'جاري الدمج… (' + ar(canvases.length) + ' صور)';
-    $('barIn').style.width = '3%';
-    $('workCard').scrollIntoView({ behavior:'smooth', block:'center' });
-    var worker = new Worker('fusion.js');
-    worker.onmessage = function(e){
-      var d = e.data;
-      if (d.type === 'progress') $('barIn').style.width = Math.round(d.f * 100) + '%';
-      else if (d.type === 'error') { worker.terminate(); $('workTitle').textContent = 'صار خطأ في الدمج'; $('workNote').textContent = 'جرّب عدد صور أقل. (' + d.message + ')'; }
-      else if (d.type === 'done') { worker.terminate(); showResult(d.data, d.w, d.h, canvases, warn); }
-    };
-    worker.onerror = function(err){ $('workTitle').textContent = 'صار خطأ في الدمج'; $('workNote').textContent = String(err.message || err); };
-    worker.postMessage({ imgs:imgs, w:w, h:h }, imgs.map(function(a){ return a.buffer; }));
-  }
-
-  function showResult(data, w, h, canvases, warn){
-    var c = document.createElement('canvas'); c.width = w; c.height = h;
-    c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(data.buffer), w, h), 0, 0);
-    c.toBlob(function(blob){
-      resultBlob = blob;
-      var url = URL.createObjectURL(blob);
-      $('resImg').src = url; $('dl').href = url;
-      $('resWarn').textContent = warn || ''; show('resWarn', !!warn);
-      var mid = canvases[Math.floor(canvases.length / 2)];
-      $('compare').innerHTML = '';
-      [['قبل (لقطة عادية)', mid.toDataURL('image/jpeg', .7)], ['بعد الدمج', url]].forEach(function(p){
-        var f = document.createElement('figure'), i = document.createElement('img'), cap = document.createElement('div');
-        i.src = p[1]; cap.textContent = p[0]; f.appendChild(i); f.appendChild(cap); $('compare').appendChild(f);
+  // ---------- fusion (worker) ----------
+  function fuseCanvases(canvases, title, warn, labels){
+    return new Promise(function(resolve){
+      var w = canvases[0].width, h = canvases[0].height;
+      var imgs = canvases.map(function(c){
+        if (c.width !== w || c.height !== h) { var t = document.createElement('canvas'); t.width = w; t.height = h; t.getContext('2d').drawImage(c, 0, 0, w, h); c = t; }
+        return c.getContext('2d').getImageData(0, 0, w, h).data;
       });
-      var canShare = false;
-      try { canShare = !!(navigator.canShare && navigator.canShare({ files:[new File([blob], 'bellavista-hdr.jpg', { type:'image/jpeg' })] })); } catch(e) {}
-      show('share', canShare);
-      show('workCard', false); show('resCard', true);
-      $('resCard').scrollIntoView({ behavior:'smooth', block:'start' });
-      show('upState', false);
-      autoSave(blob, canvases, lastLabels);
-    }, 'image/jpeg', 0.93);
+      show('workCard', true);
+      $('workTitle').textContent = 'جاري دمج ' + title + '… (' + ar(canvases.length) + ' صور)';
+      $('barIn').style.width = '3%';
+      var worker = new Worker('fusion.js');
+      worker.onmessage = function(e){
+        var d = e.data;
+        if (d.type === 'progress') $('barIn').style.width = Math.round(d.f * 100) + '%';
+        else if (d.type === 'error') { worker.terminate(); $('workTitle').textContent = 'صار خطأ في الدمج'; $('workNote').textContent = 'جرّب دقة أقل أو صور أقل. (' + d.message + ')'; resolve(null); }
+        else if (d.type === 'done') {
+          worker.terminate(); show('workCard', false);
+          var c = document.createElement('canvas'); c.width = d.w; c.height = d.h;
+          c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(d.data.buffer), d.w, d.h), 0, 0);
+          c.toBlob(function(blob){
+            var item = addResult(blob, title, warn);
+            autoSave(blob, canvases, labels, item.base);
+            var t = document.createElement('canvas'); t.width = 240; t.height = Math.round(240 * d.h / d.w);
+            t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
+            resolve({ blob:blob, thumb:t.toDataURL('image/jpeg', .7) });
+          }, 'image/jpeg', 0.93);
+        }
+      };
+      worker.onerror = function(err){ $('workTitle').textContent = 'صار خطأ في الدمج'; $('workNote').textContent = String(err.message || err); resolve(null); };
+      worker.postMessage({ imgs:imgs, w:w, h:h }, imgs.map(function(a){ return a.buffer; }));
+    });
   }
 
+  function stamp(){ var d = new Date(), z = function(n){ return String(n).padStart(2, '0'); }; return d.getFullYear() + '-' + z(d.getMonth()+1) + '-' + z(d.getDate()) + '_' + z(d.getHours()) + '-' + z(d.getMinutes()) + '-' + z(d.getSeconds()); }
+  var resCount = 0;
+  function addResult(blob, title, warn){
+    resCount++;
+    var base = 'bellavista_' + stamp() + '_' + resCount;
+    var url = URL.createObjectURL(blob), box = document.createElement('div'); box.className = 'res';
+    var img = document.createElement('img'); img.src = url; img.alt = title;
+    var cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = title + (warn ? ' — ' + warn : '');
+    var row = document.createElement('div'); row.className = 'row';
+    var a = document.createElement('a'); a.className = 'btn primary sm'; a.href = url; a.download = base + '_HDR.jpg'; a.textContent = 'حفظ';
+    row.appendChild(a);
+    try {
+      var file = new File([blob], base + '_HDR.jpg', { type:'image/jpeg' });
+      if (navigator.canShare && navigator.canShare({ files:[file] })) {
+        var sb = document.createElement('button'); sb.className = 'btn gold sm'; sb.textContent = 'مشاركة';
+        sb.onclick = function(){ navigator.share({ files:[file], title:'Bellavista HDR' }).catch(function(){}); };
+        row.appendChild(sb);
+      }
+    } catch(e) {}
+    box.appendChild(img); box.appendChild(cap); box.appendChild(row);
+    var g = $('gallery'); g.insertBefore(box, g.firstChild);
+    show('resCard', true);
+    return { base:base };
+  }
 
-  // ---------- Google Drive auto-save (via the owner's Apps Script web app) ----------
+  // ---------- MERGE tab: upload, auto-group, fuse each group ----------
+  var upItems = [], upGroups = [];
+  var drop = $('drop');
+  ['dragover','dragenter'].forEach(function(t){ drop.addEventListener(t, function(e){ e.preventDefault(); }); });
+  drop.addEventListener('drop', function(e){ e.preventDefault(); handleFiles(e.dataTransfer.files); });
+  $('files').onchange = function(ev){ handleFiles(ev.target.files); ev.target.value = ''; };
+  $('grouping').onchange = function(){ if (upItems.length) { makeGroups(); renderGroups(); } };
+
+  function loadImage(file){
+    return new Promise(function(res, rej){
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function(){ res({ img:img, url:url }); };
+      img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('bad')); };
+      img.src = url;
+    });
+  }
+  function toCanvas(img, maxSide){
+    var s = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+    var c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c;
+  }
+  async function handleFiles(fileList){
+    var files = Array.prototype.slice.call(fileList || []);
+    var skipped = files.filter(function(f){ return !/^image\/(jpeg|png|webp|heic|heif)$/.test(f.type) && !/\.(jpe?g|png|webp)$/i.test(f.name); });
+    files = files.filter(function(f){ return skipped.indexOf(f) < 0; });
+    files.sort(function(a, b){ return a.name.localeCompare(b.name, undefined, { numeric:true }); });
+    var st = $('mergeStatus'); st.className = 'status'; show('mergeStatus', true);
+    if (!files.length) { st.className = 'status warn'; st.textContent = 'ما لقيت صور JPG. ملفات RAW (.CR2) ما تنفع، اختار الـ JPG.'; return; }
+    upItems = [];
+    for (var i = 0; i < files.length; i++) {
+      st.textContent = 'أقرأ الصور… ' + ar(i + 1) + ' من ' + ar(files.length);
+      try {
+        var r = await loadImage(files[i]), c = toCanvas(r.img, 160);
+        var g = grayOf(c);
+        upItems.push({ file:files[i], url:r.url, gr:gradOf(g), lum:meanLum(c), thumb:c.toDataURL('image/jpeg', .6), ratio:r.img.naturalWidth / r.img.naturalHeight });
+      } catch(e) { skipped.push(files[i]); }
+    }
+    makeGroups(); renderGroups();
+    st.textContent = 'لقيت ' + ar(upGroups.length) + ' لقطة من ' + ar(upItems.length) + ' صورة.' + (skipped.length ? ' (تجاهلت ' + ar(skipped.length) + ' ملف مو صورة JPG)' : '') + ' تأكد إن التقسيم صح، وبعدين اضغط ادمج.';
+  }
+  function makeGroups(){
+    var mode = $('grouping').value; upGroups = [];
+    if (mode === 'one') upGroups = [upItems.slice()];
+    else if (mode === 'n3' || mode === 'n6') { var k = mode === 'n3' ? 3 : 6; for (var i = 0; i < upItems.length; i += k) upGroups.push(upItems.slice(i, i + k)); }
+    else {
+      upItems.forEach(function(it){
+        var g = upGroups[upGroups.length - 1];
+        var same = g && Math.abs(g[0].ratio - it.ratio) < 0.05 && Math.max.apply(null, g.map(function(x){ return ncc(x.gr, it.gr); })) > 0.45;
+        if (same) g.push(it); else upGroups.push([it]);
+      });
+    }
+  }
+  function renderGroups(){
+    var box = $('groups'); box.innerHTML = '';
+    upGroups.forEach(function(g, i){
+      var d = document.createElement('div'); d.className = 'group';
+      var b = document.createElement('b'); b.textContent = 'لقطة ' + ar(i + 1) + (g.length < 2 ? ' (صورة وحدة، ما تندمج)' : ' · ' + ar(g.length) + ' صور');
+      d.appendChild(b);
+      g.forEach(function(it){ var im = document.createElement('img'); im.src = it.thumb; im.alt = ''; d.appendChild(im); });
+      box.appendChild(d);
+    });
+    show('mergeGo', upGroups.some(function(g){ return g.length >= 2; }));
+  }
+  $('mergeGo').onclick = async function(){
+    if (busy) return; busy = true; $('mergeGo').disabled = true;
+    var maxSide = +$('res').value, okCount = 0;
+    for (var i = 0; i < upGroups.length; i++) {
+      var g = upGroups[i]; if (g.length < 2) continue;
+      var sorted = g.slice().sort(function(a, b){ return b.lum - a.lum; });
+      var canvases = [];
+      for (var j = 0; j < sorted.length; j++) { var r = await loadImage(sorted[j].file); canvases.push(toCanvas(r.img, maxSide)); URL.revokeObjectURL(r.url); }
+      var res = await fuseCanvases(canvases, 'لقطة ' + ar(i + 1) + ' من ' + ar(upGroups.length), '', null);
+      if (res) okCount++;
+      canvases = null;
+    }
+    busy = false; $('mergeGo').disabled = false;
+    $('mergeStatus').className = 'status ok'; $('mergeStatus').textContent = 'خلص ✓ دمجت ' + ar(okCount) + ' لقطة. تلقاها تحت في "الصور النهائية".';
+    $('resCard').scrollIntoView({ behavior:'smooth', block:'start' });
+  };
+
+  // ---------- Google Drive auto-save (owner's Apps Script web app) ----------
   var DRV = { url:'', key:'', raw:false };
   function lsGet(k){ try { return localStorage.getItem(k) || ''; } catch(e) { return ''; } }
   function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e) {} }
@@ -554,35 +681,27 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
       renderDrive('مربوط ✓ الصور بتنحفظ تلقائياً في مجلد Drive', 'ok');
     } catch(e) { DRV.url = ''; renderDrive('ما اشتغل الربط: ' + (e.message || e) + '. تأكد من الرابط والرمز.', 'warn'); show('driveForm', true); show('driveSave', true); }
   };
-  async function drivePost(url, obj){
-    var res = await fetch(url, { method:'POST', body:JSON.stringify(obj), redirect:'follow' }); // text/plain: no CORS preflight
-    return await res.json();
-  }
+  async function drivePost(url, obj){ var res = await fetch(url, { method:'POST', body:JSON.stringify(obj), redirect:'follow' }); return await res.json(); }
   function blobToB64(blob){ return new Promise(function(r){ var fr = new FileReader(); fr.onload = function(){ r(String(fr.result).split(',')[1]); }; fr.readAsDataURL(blob); }); }
   function canvasBlob(c){ return new Promise(function(r){ c.toBlob(r, 'image/jpeg', 0.92); }); }
-  function stamp(){ var d = new Date(), z = function(n){ return String(n).padStart(2, '0'); }; return d.getFullYear() + '-' + z(d.getMonth()+1) + '-' + z(d.getDate()) + '_' + z(d.getHours()) + '-' + z(d.getMinutes()) + '-' + z(d.getSeconds()); }
-  async function autoSave(finalBlob, canvases, labels){
+  var saveChain = Promise.resolve();
+  function autoSave(finalBlob, canvases, labels, base){
     if (!DRV.url) return;
-    var st = $('upState'), base = 'bellavista_' + stamp();
     var jobs = [{ name: base + '_HDR.jpg', blob: finalBlob }];
     if (DRV.raw) canvases.forEach(function(c, i){ jobs.push({ name: base + '_shot' + (i + 1) + (labels && labels[i] ? '_' + labels[i] : '') + '.jpg', canvas: c }); });
-    st.className = 'status'; show('upState', true);
-    for (var i = 0; i < jobs.length; i++) {
-      st.textContent = 'جاري الحفظ في Drive… (' + ar(i + 1) + ' من ' + ar(jobs.length) + ')';
-      try {
-        var b = jobs[i].blob || await canvasBlob(jobs[i].canvas);
-        var r = await drivePost(DRV.url, { key:DRV.key, name:jobs[i].name, mime:'image/jpeg', data: await blobToB64(b) });
-        if (!r.ok) throw new Error(r.error || 'رفض');
-      } catch(e) {
-        st.className = 'status warn'; st.textContent = 'ما انحفظت في Drive (' + (e.message || e) + '). الصورة موجودة هنا، تقدر تحفظها يدوي.';
-        return;
+    saveChain = saveChain.then(async function(){
+      var st = $('upState'); st.className = 'status'; show('upState', true);
+      for (var i = 0; i < jobs.length; i++) {
+        st.textContent = 'جاري الحفظ في Drive… ' + jobs[i].name;
+        try {
+          var b = jobs[i].blob || await canvasBlob(jobs[i].canvas);
+          var r = await drivePost(DRV.url, { key:DRV.key, name:jobs[i].name, mime:'image/jpeg', data: await blobToB64(b) });
+          if (!r.ok) throw new Error(r.error || 'رفض');
+        } catch(e) { st.className = 'status warn'; st.textContent = 'ما انحفظت في Drive (' + (e.message || e) + '). الصورة موجودة هنا، تقدر تحفظها يدوي.'; return; }
       }
-    }
-    st.className = 'status ok'; st.textContent = 'انحفظت في Google Drive ✓' + (jobs.length > 1 ? ' (' + ar(jobs.length) + ' ملفات)' : '');
+      st.className = 'status ok'; st.textContent = 'انحفظت في Google Drive ✓ (' + base + ')';
+    });
   }
-
-  $('share').onclick = function(){ if (resultBlob) navigator.share({ files:[new File([resultBlob], 'bellavista-hdr.jpg', { type:'image/jpeg' })], title:'Bellavista HDR' }).catch(function(){}); };
-  $('again').onclick = function(){ show('resCard', false); window.scrollTo({ top:0, behavior:'smooth' }); };
 })();
 </script>
 </body>
