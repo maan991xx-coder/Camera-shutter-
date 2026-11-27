@@ -8,7 +8,7 @@
 <style>
 @font-face{font-family:"Thmanyah";src:url(fonts/thmanyah-serif-text-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Thmanyah";src:url(fonts/thmanyah-serif-text-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--wine:#6B1E2B;--wine2:#541621;--gold:#C9A54C;--cream:#F4EDE1;--paper:#FBF7F0;--ink:#2A1A1D;--mute:#7A6A66;--line:#E3D7C4;--ok:#3E7B4F;--warn:#A3542A}
+:root{--wine:#6B1E2B;--wine2:#541621;--gold:#C9A54C;--cream:#F4EDE1;--paper:#FBF7F0;--ink:#2A1A1D;--mute:#7A6A66;--line:#E3D7C4}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--cream);color:var(--ink);font-family:"Thmanyah",Georgia,serif;line-height:1.7;-webkit-tap-highlight-color:transparent}
@@ -22,7 +22,8 @@ p.lead{margin:0 0 18px;color:var(--mute)}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
 .card h2{font-size:18px;margin:0 0 8px;color:var(--wine)}
 a.btn{text-decoration:none}
-.btn{appearance:none;border:0;border-radius:14px;padding:14px 18px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn{appearance:none;border:0;border-radius:14px;padding:14px 16px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.3}
+.btn small{display:block;font-weight:400;font-size:12px;opacity:.85}
 .btn.primary{background:var(--wine);color:#fff}
 .btn.primary:active{background:var(--wine2)}
 .btn.ghost{background:transparent;color:var(--wine);border:1.5px solid var(--wine)}
@@ -30,18 +31,35 @@ a.btn{text-decoration:none}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:10px}
 .row>*{flex:1}
-.stage{position:relative;border-radius:14px;overflow:hidden;background:#111;aspect-ratio:3/4;margin-bottom:12px}
-.stage video{width:100%;height:100%;object-fit:cover;display:block}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:#111;aspect-ratio:3/4;margin-bottom:10px}
+.stage video,.stage .ghost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.stage .ghost{opacity:.38;pointer-events:none;display:none}
+.stage .ghost.on{display:block}
+.grid3{position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(to right,transparent calc(33.33% - .5px),rgba(255,255,255,.35) calc(33.33% - .5px),rgba(255,255,255,.35) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.35) calc(66.66% - .5px),rgba(255,255,255,.35) calc(66.66% + .5px),transparent calc(66.66% + .5px)),
+ linear-gradient(to bottom,transparent calc(33.33% - .5px),rgba(255,255,255,.35) calc(33.33% - .5px),rgba(255,255,255,.35) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.35) calc(66.66% - .5px),rgba(255,255,255,.35) calc(66.66% + .5px),transparent calc(66.66% + .5px))}
+.hud{position:absolute;top:8px;inset-inline:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.chip{background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px}
+.chip.good{background:rgba(46,110,64,.85)}
+.chip.bad{background:rgba(150,60,30,.85)}
+.levelbar{position:absolute;left:50%;top:50%;width:46%;height:2px;background:rgba(255,255,255,.8);transform:translate(-50%,-50%);pointer-events:none;display:none;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.levelbar.on{display:block}
+.levelbar.good{background:#7CE08F}
+.guide{position:absolute;bottom:10px;inset-inline:10px;background:rgba(107,30,43,.88);color:#fff;border-radius:12px;padding:8px 12px;font-size:15px;display:none;text-align:center}
+.guide.on{display:block}
+.guide.good{background:rgba(46,110,64,.92)}
+.scanbar{position:absolute;left:0;bottom:0;height:5px;background:var(--gold);width:0}
 .count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:110px;color:#fff;font-weight:700;text-shadow:0 4px 30px rgba(0,0,0,.5);background:rgba(107,30,43,.25)}
 .count.on{display:flex}
-.shotbadge{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:4px 12px;font-size:14px;display:none}
-.shotbadge.on{display:block}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
 .status{border-radius:12px;padding:10px 12px;font-size:15px;margin-bottom:12px;background:#EFE6D6}
 .status.ok{background:#E3EFE5;color:#244a2f}
 .status.warn{background:#F6E5DA;color:#6d3416}
-.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
-.thumbs figure{margin:0;text-align:center;font-size:12px;color:var(--mute)}
+.opts{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.opts label{flex:1;min-width:140px;font-size:13px;color:var(--mute)}
+.opts select{width:100%;font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin:10px 0}
+.thumbs figure{margin:0;text-align:center;font-size:11px;color:var(--mute);direction:ltr}
 .thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;background:#ddd}
 .bar{height:10px;border-radius:99px;background:#E6DCCB;overflow:hidden;margin:10px 0}
 .bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--wine));transition:width .2s}
@@ -49,14 +67,15 @@ a.btn{text-decoration:none}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .compare figure{margin:0;font-size:13px;color:var(--mute);text-align:center}
 .compare img{width:100%;border-radius:10px;display:block}
+.best{display:flex;gap:10px;align-items:center;margin:8px 0 10px;font-size:14px}
+.best img{width:72px;border-radius:8px}
 .hidden{display:none!important}
-ul.tips{margin:0;padding-inline-start:20px;color:var(--ink)}
+ul.tips{margin:0;padding-inline-start:20px}
 ul.tips li{margin:3px 0}
 .small{font-size:13px;color:var(--mute)}
 label.file{display:block}
 label.file input{display:none}
 footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
-footer a{color:var(--wine)}
 </style>
 </head>
 <body>
@@ -66,17 +85,16 @@ footer a{color:var(--wine)}
     <div class="tag">تصوير HDR من الجوال</div>
   </header>
 
-  <h1>صورة وحدة واضحة… من خمس إضاءات</h1>
-  <p class="lead">افتح الكاميرا، ثبّت الجوال، واضغط تصوير. بعد ٥ ثواني يلتقط الموقع ٥ صور من الأفتح للأغمق ويدمجها لك في صورة وحدة تبيّن الداخل والشباك مع بعض.</p>
+  <h1>صورة وحدة واضحة… من عدة إضاءات</h1>
+  <p class="lead">اضغط <b>تحليل</b> عشان نلقى لك أفضل زاوية، وبعدها <b>تصوير</b>: يعدّ ٥ ثواني، ويلتقط صور من الأفتح للأغمق (وحدة منها عادية)، ويدمجها في صورة وحدة تبيّن الظل والشمس مع بعض.</p>
 
-  <!-- Camera -->
   <section class="card" id="camCard">
     <h2>١. التصوير بالكاميرا</h2>
     <div id="camIntro">
       <ul class="tips">
-        <li>حط الجوال على حامل (ترايبود) أو سنده على شيء ثابت. أي حركة تخرّب الدمج.</li>
+        <li>حط الجوال على ترايبود، على ارتفاع الصدر تقريباً.</li>
         <li>شغّل كل أنوار المكان وافتح الستائر.</li>
-        <li>لا تلمس الجوال لين يخلص العد والتصوير (حوالي ١٠ ثواني).</li>
+        <li>لا تلمس الجوال وقت التصوير (حوالي ١٢ ثانية).</li>
       </ul>
       <div style="height:12px"></div>
       <button class="btn primary" id="openCam">افتح الكاميرا</button>
@@ -84,27 +102,36 @@ footer a{color:var(--wine)}
 
     <div id="camLive" class="hidden">
       <div id="capStatus" class="status">جاري فحص الكاميرا…</div>
-      <div class="stage">
+      <div class="opts">
+        <label id="lensWrap" class="hidden">العدسة<select id="lens"></select></label>
+        <label>عدد اللقطات<select id="shots"><option value="5">٥ لقطات</option><option value="7" selected>٧ لقطات</option><option value="9">٩ لقطات</option></select></label>
+      </div>
+      <div class="stage" id="stage">
         <video id="video" playsinline muted autoplay></video>
+        <img class="ghost" id="ghost" alt="">
+        <div class="grid3"></div>
+        <div class="levelbar" id="levelbar"></div>
+        <div class="hud"><span class="chip" id="chipSteady">…</span><span class="chip hidden" id="chipLevel"></span><span class="chip hidden" id="chipMatch"></span></div>
+        <div class="guide" id="guide"></div>
+        <div class="scanbar" id="scanbar"></div>
         <div class="count" id="count">٥</div>
-        <div class="shotbadge" id="shotBadge"></div>
         <div class="flash" id="flash"></div>
       </div>
+      <div id="bestBox" class="best hidden"><img id="bestImg" alt="أفضل زاوية"><div id="bestText"></div></div>
       <div class="row">
-        <button class="btn primary" id="shoot">تصوير (عدّ ٥ ثواني)</button>
+        <button class="btn ghost" id="analyze">تحليل<small>Analyze</small></button>
+        <button class="btn primary" id="shoot">تصوير<small>Take Photo</small></button>
       </div>
       <div class="thumbs hidden" id="thumbs"></div>
     </div>
   </section>
 
-  <!-- Upload -->
   <section class="card" id="upCard">
     <h2>٢. أو ارفع صور جاهزة</h2>
-    <p class="small" style="margin:0 0 10px">إذا جوالك ما يسمح بالتحكم في الإضاءة (مثل الآيفون)، صوّر نفس اللقطة ٣ إلى ٧ مرات بإضاءات مختلفة من تطبيق الكاميرا (خاصية Bracketing / AEB، أو اسحب الإضاءة يدوياً بين كل صورة) وارفعها هنا.</p>
+    <p class="small" style="margin:0 0 10px">إذا جوالك ما يسمح بالتحكم في الإضاءة (مثل الآيفون)، صوّر نفس اللقطة ٣ إلى ٩ مرات بإضاءات مختلفة من تطبيق الكاميرا (خاصية Bracketing / AEB، أو اسحب الإضاءة يدوياً بين كل صورة) وارفعها هنا.</p>
     <label class="file"><span class="btn ghost">اختر الصور</span><input type="file" id="files" accept="image/*" multiple></label>
   </section>
 
-  <!-- Processing / result -->
   <section class="card hidden" id="workCard">
     <h2 id="workTitle">جاري الدمج…</h2>
     <div class="bar"><div id="barIn"></div></div>
@@ -113,6 +140,7 @@ footer a{color:var(--wine)}
 
   <section class="card hidden result" id="resCard">
     <h2>الصورة النهائية</h2>
+    <p class="status warn hidden" id="resWarn"></p>
     <img id="resImg" alt="الصورة النهائية بعد الدمج">
     <div class="compare" id="compare"></div>
     <div class="row" style="margin-bottom:10px">
@@ -130,126 +158,290 @@ footer a{color:var(--wine)}
   var $ = function(id){ return document.getElementById(id); };
   var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
-  var MAX_SIDE = 2000, SHOTS = 5, TIMER = 5, SETTLE_MS = 900;
+  var MAX_SIDE = 2000, TIMER = 5, SCAN_MS = 8000;
   var stream = null, track = null, plan = null, busy = false, resultBlob = null;
+  var tilt = null;            // {pitch, roll} in degrees, from the motion sensor
+  var steady = 0, prevSmall = null, bestSmall = null, matchVal = 0;
 
   function setStatus(text, kind){ var s = $('capStatus'); s.textContent = text; s.className = 'status' + (kind ? ' ' + kind : ''); }
   function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
   function show(id, on){ $(id).classList.toggle('hidden', !on); }
+  function nShots(){ return +$('shots').value; }
+
+  // ---------- motion sensor (level) ----------
+  var motionOn = false;
+  function startMotion(){
+    if (motionOn) return; motionOn = true;
+    window.addEventListener('devicemotion', function(e){
+      var a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
+      var g = Math.sqrt(a.x*a.x + a.y*a.y + a.z*a.z); if (g < 5) return;
+      var pitch = Math.asin(Math.max(-1, Math.min(1, a.z / g))) * 180 / Math.PI;
+      var ang = Math.atan2(a.x, a.y) * 180 / Math.PI;           // in-plane angle
+      var roll = ((ang % 90) + 90) % 90; if (roll > 45) roll -= 90; // distance to nearest upright
+      tilt = { pitch: pitch, roll: roll };
+    });
+  }
+  async function askMotion(){
+    try {
+      if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function') {
+        var r = await DeviceMotionEvent.requestPermission(); if (r !== 'granted') return;
+      }
+    } catch(e) { return; }
+    startMotion();
+  }
 
   // ---------- camera ----------
-  $('openCam').onclick = async function(){
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      alertBox('المتصفح هذا ما يدعم فتح الكاميرا. جرّب Chrome على أندرويد، أو استخدم رفع الصور تحت.');
-      return;
-    }
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio:false, video:{ facingMode:{ ideal:'environment' }, width:{ ideal:3840 }, height:{ ideal:2160 } } });
-    } catch (e) {
-      alertBox('ما قدرنا نفتح الكاميرا. تأكد إنك سمحت للموقع يستخدم الكاميرا من إعدادات المتصفح.');
-      return;
-    }
+  async function startStream(deviceId){
+    if (stream) stream.getTracks().forEach(function(t){ t.stop(); });
+    var v = { width:{ ideal:3840 }, height:{ ideal:2160 } };
+    if (deviceId) v.deviceId = { exact: deviceId }; else v.facingMode = { ideal:'environment' };
+    stream = await navigator.mediaDevices.getUserMedia({ audio:false, video:v });
     track = stream.getVideoTracks()[0];
     $('video').srcObject = stream;
+    await sleep(700);
+    plan = null; describePlan();
+  }
+
+  $('openCam').onclick = async function(){
+    askMotion();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { fail('المتصفح هذا ما يدعم فتح الكاميرا. جرّب Chrome على أندرويد، أو استخدم رفع الصور تحت.'); return; }
+    try { await startStream(); }
+    catch (e) { fail('ما قدرنا نفتح الكاميرا. تأكد إنك سمحت للموقع يستخدم الكاميرا من إعدادات المتصفح.'); return; }
     show('camIntro', false); show('camLive', true);
-    await sleep(600);
-    plan = makePlan(track);
-    if (plan.mode === 'none') {
-      setStatus('جوالك ما يسمح للمتصفح يتحكم في الإضاءة (هذا طبيعي في الآيفون وبعض الأجهزة). تقدر تصوّر، بس الصور الخمس بتطلع بنفس الإضاءة. الأفضل تستخدم رفع الصور تحت.', 'warn');
-      $('shoot').textContent = 'تصوير على أي حال';
-    } else {
-      setStatus('ممتاز، جوالك يدعم التحكم في الإضاءة ✓ (' + plan.label + ')', 'ok');
-    }
+    listLenses();
+    monitor();
   };
 
-  function alertBox(msg){
-    show('camLive', true); show('camIntro', false);
-    setStatus(msg, 'warn');
-    $('shoot').disabled = true;
-  }
-
-  function linspace(a, b, n){ var o = []; for (var i = 0; i < n; i++) o.push(a + (b - a) * i / (n - 1)); return o; }
-
-  function makePlan(t){
-    var caps = {}, set = {};
-    try { caps = t.getCapabilities ? t.getCapabilities() : {}; } catch(e) {}
-    try { set = t.getSettings ? t.getSettings() : {}; } catch(e) {}
-    var ec = caps.exposureCompensation, et = caps.exposureTime, modes = caps.exposureMode || [];
-    if (ec && typeof ec.min === 'number' && ec.max - ec.min >= 1.5) {
-      var hi = Math.min(ec.max, 3), lo = Math.max(ec.min, -3), step = ec.step || 0.1;
-      var vals = linspace(hi, lo, SHOTS).map(function(v){ return Math.round(v / step) * step; });
-      return { mode:'ec', vals:vals, label:'تعويض الإضاءة من ' + ar(hi.toFixed(1)) + '+ إلى ' + ar(Math.abs(lo).toFixed(1)) + '-' };
-    }
-    if (et && modes.indexOf('manual') >= 0 && et.max > et.min) {
-      var base = set.exposureTime && set.exposureTime >= et.min ? set.exposureTime : Math.sqrt(et.min * et.max);
-      var evs = linspace(2, -2, SHOTS);
-      var times = evs.map(function(ev){ return Math.max(et.min, Math.min(et.max, base * Math.pow(2, ev))); });
-      return { mode:'et', vals:times, label:'سرعة الغالق يدوي' };
-    }
-    return { mode:'none', vals:[0,0,0,0,0], label:'' };
-  }
-
-  async function applyLevel(v){
-    if (!plan || plan.mode === 'none') return;
+  async function listLenses(){
     try {
-      if (plan.mode === 'ec') await track.applyConstraints({ advanced:[{ exposureMode:'continuous', exposureCompensation:v }] });
-      else await track.applyConstraints({ advanced:[{ exposureMode:'manual', exposureTime:v }] });
-    } catch (e) { console.warn('applyConstraints', e); }
+      var devs = (await navigator.mediaDevices.enumerateDevices()).filter(function(d){ return d.kind === 'videoinput'; });
+      var back = devs.filter(function(d){ return /back|rear|environment|خلف/i.test(d.label); });
+      if (back.length < 2) return;
+      var cur = track.getSettings ? track.getSettings().deviceId : '';
+      var sel = $('lens'); sel.innerHTML = '';
+      back.forEach(function(d, i){ var o = document.createElement('option'); o.value = d.deviceId; o.textContent = 'عدسة ' + ar(i + 1) + (/wide|0\.5|ultra/i.test(d.label) ? ' (واسعة)' : ''); if (d.deviceId === cur) o.selected = true; sel.appendChild(o); });
+      show('lensWrap', true);
+      sel.onchange = async function(){ try { await startStream(sel.value); } catch(e) { setStatus('العدسة هذي ما اشتغلت، اختر غيرها.', 'warn'); } };
+    } catch(e) {}
+  }
+
+  function fail(msg){ show('camLive', true); show('camIntro', false); setStatus(msg, 'warn'); $('shoot').disabled = true; $('analyze').disabled = true; }
+
+  function round(v, step){ return Math.round(v / step) * step; }
+  // EV list from brightest to darkest, always with 0 (normal) in the middle
+  function evList(hi, lo, n){
+    var half = (n - 1) / 2, o = [];
+    for (var i = 0; i < half; i++) o.push(hi * (half - i) / half);
+    o.push(0);
+    for (i = 1; i <= half; i++) o.push(lo * i / half);
+    return o;
+  }
+
+  function makePlan(n){
+    var caps = {}, set = {};
+    try { caps = track.getCapabilities ? track.getCapabilities() : {}; } catch(e) {}
+    try { set = track.getSettings ? track.getSettings() : {}; } catch(e) {}
+    var ec = caps.exposureCompensation, et = caps.exposureTime, modes = caps.exposureMode || [];
+    var p = { mode:'none', vals:[], evs:[], label:'' };
+    // 1) manual shutter: the widest range (±4 EV around the normal exposure)
+    if (et && modes.indexOf('manual') >= 0 && set.exposureTime > 0 && et.max > et.min) {
+      var base = set.exposureTime;
+      var want = evList(4, -4, n);
+      p.mode = 'et'; p.base = base;
+      p.vals = want.map(function(ev){ return Math.max(et.min, Math.min(et.max, base * Math.pow(2, ev))); });
+      p.evs = p.vals.map(function(t){ return Math.log2(t / base); });
+      p.label = 'سرعة الغالق يدوي، من ' + fmtEv(p.evs[0]) + ' إلى ' + fmtEv(p.evs[n - 1]);
+      p.fallback = ec && ec.max - ec.min >= 1 ? ec : null;
+      return p;
+    }
+    // 2) exposure compensation: use the full range the phone allows
+    if (ec && typeof ec.min === 'number' && ec.max - ec.min >= 1) return ecPlan(ec, n);
+    p.vals = new Array(n).fill(0); p.evs = p.vals.slice();
+    return p;
+  }
+  function ecPlan(ec, n){
+    var step = ec.step || 0.1;
+    var vals = evList(ec.max, ec.min, n).map(function(v){ return round(v, step); });
+    return { mode:'ec', vals:vals, evs:vals, label:'تعويض الإضاءة من ' + fmtEv(vals[0]) + ' إلى ' + fmtEv(vals[n - 1]) };
+  }
+  function fmtEv(v){ v = Math.round(v * 10) / 10; return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v); }
+
+  function describePlan(){
+    plan = makePlan(nShots());
+    if (plan.mode === 'none') {
+      setStatus('جوالك ما يسمح للمتصفح يتحكم في الإضاءة (طبيعي في الآيفون وبعض الأجهزة). التحليل يشتغل، بس الصور بتطلع بنفس الإضاءة. الأفضل تستخدم رفع الصور تحت.', 'warn');
+    } else {
+      setStatus('جوالك يدعم التحكم في الإضاءة ✓ ' + plan.label + ' (وحدة منها عادية).', 'ok');
+    }
+  }
+  $('shots').onchange = function(){ if (track) describePlan(); };
+
+  async function applyLevel(i){
+    if (plan.mode === 'none') return true;
+    try {
+      if (plan.mode === 'ec') await track.applyConstraints({ advanced:[{ exposureMode:'continuous', exposureCompensation:plan.vals[i] }] });
+      else await track.applyConstraints({ advanced:[{ exposureMode:'manual', exposureTime:plan.vals[i] }] });
+      return true;
+    } catch (e) {
+      console.warn('applyConstraints', e);
+      if (plan.mode === 'et' && plan.fallback) { plan = ecPlan(plan.fallback, nShots()); return applyLevel(i); }
+      return false;
+    }
   }
   async function resetExposure(){
-    if (!plan || plan.mode === 'none') return;
-    try {
-      if (plan.mode === 'ec') await track.applyConstraints({ advanced:[{ exposureMode:'continuous', exposureCompensation:0 }] });
-      else await track.applyConstraints({ advanced:[{ exposureMode:'continuous' }] });
-    } catch (e) {}
+    try { await track.applyConstraints({ advanced:[{ exposureMode:'continuous' }] }); } catch (e) {}
+    try { if (plan && plan.mode === 'ec') await track.applyConstraints({ advanced:[{ exposureCompensation:0 }] }); } catch (e) {}
   }
 
-  function grab(){
+  function grab(maxSide){
     var v = $('video'), w = v.videoWidth, h = v.videoHeight;
-    var s = Math.min(1, MAX_SIDE / Math.max(w, h));
-    var c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+    var s = Math.min(1, maxSide / Math.max(w, h));
+    var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
     c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
     return c;
   }
 
+  // ---------- live monitor: steadiness, level, match with best angle ----------
+  var SW = 64, SH = 48;
+  var smallC = document.createElement('canvas'); smallC.width = SW; smallC.height = SH;
+  var smallX = smallC.getContext('2d', { willReadFrequently:true });
+  function small(){
+    var v = $('video'); if (!v.videoWidth) return null;
+    smallX.drawImage(v, 0, 0, SW, SH);
+    var d = smallX.getImageData(0, 0, SW, SH).data, g = new Float32Array(SW * SH);
+    for (var i = 0, j = 0; i < g.length; i++, j += 4) g[i] = d[j] * .299 + d[j+1] * .587 + d[j+2] * .114;
+    return { g:g, rgba:d };
+  }
+  function meanAbsDiff(a, b){ var s = 0; for (var i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s / a.length; }
+  function ncc(a, b){
+    var n = a.length, ma = 0, mb = 0, i; for (i = 0; i < n; i++) { ma += a[i]; mb += b[i]; } ma /= n; mb /= n;
+    var sab = 0, saa = 0, sbb = 0; for (i = 0; i < n; i++) { var x = a[i] - ma, y = b[i] - mb; sab += x*y; saa += x*x; sbb += y*y; }
+    return sab / Math.sqrt(saa * sbb + 1e-6);
+  }
+  function chip(id, text, kind){ var c = $(id); c.textContent = text; c.className = 'chip' + (kind ? ' ' + kind : ''); }
+
+  function monitor(){
+    setInterval(function(){
+      var s = small(); if (!s) return;
+      if (prevSmall) { var d = meanAbsDiff(s.g, prevSmall); steady = d; }
+      prevSmall = s.g;
+      chip('chipSteady', steady < 2.2 ? 'ثابت ✓' : 'يتحرك', steady < 2.2 ? 'good' : 'bad');
+      var lv = $('levelbar');
+      if (tilt) {
+        var ok = Math.abs(tilt.roll) < 1.5 && Math.abs(tilt.pitch) < 3;
+        chip('chipLevel', ok ? 'مستوي ✓' : 'مائل ' + ar(Math.round(Math.max(Math.abs(tilt.roll), Math.abs(tilt.pitch)))) + '°', ok ? 'good' : 'bad');
+        $('chipLevel').classList.remove('hidden');
+        lv.classList.add('on'); lv.classList.toggle('good', ok);
+        lv.style.transform = 'translate(-50%,-50%) rotate(' + (-tilt.roll).toFixed(1) + 'deg)';
+      }
+      if (bestSmall && !busy) {
+        matchVal = ncc(s.g, bestSmall);
+        var pct = Math.max(0, Math.round(matchVal * 100));
+        chip('chipMatch', 'تطابق ' + ar(pct) + '٪', matchVal > .85 ? 'good' : '');
+        $('chipMatch').classList.remove('hidden');
+        var gd = $('guide');
+        if (matchVal > .85) { gd.textContent = 'وصلت لأفضل زاوية ✓ ثبّت الجوال واضغط تصوير'; gd.className = 'guide on good'; }
+        else { gd.textContent = 'حرّك الجوال لين تنطبق الصورة الباهتة على المنظر'; gd.className = 'guide on'; }
+      }
+    }, 250);
+  }
+
+  // ---------- Analyze: sweep the room and pick the best angle ----------
+  function frameScore(s){
+    var g = s.g, d = s.rgba, x, y, i;
+    // detail: mean gradient; spread: how evenly detail is spread over a 3x3 grid
+    var cells = new Float32Array(9), tot = 0;
+    for (y = 1; y < SH - 1; y++) for (x = 1; x < SW - 1; x++) {
+      i = y * SW + x;
+      var e = Math.abs(g[i+1] - g[i-1]) + Math.abs(g[i+SW] - g[i-SW]);
+      cells[Math.min(2, Math.floor(y * 3 / SH)) * 3 + Math.min(2, Math.floor(x * 3 / SW))] += e; tot += e;
+    }
+    var D = Math.min(1, tot / ((SW - 2) * (SH - 2)) / 25);
+    var H = 0; for (i = 0; i < 9; i++) { var p = cells[i] / (tot + 1e-6); if (p > 0) H -= p * Math.log(p); }
+    var S = H / Math.log(9);
+    // light balance: not too much blown-out or pitch-black area
+    var hi = 0, lo = 0; for (i = 0; i < g.length; i++) { if (g[i] > 245) hi++; else if (g[i] < 12) lo++; }
+    var B = 1 - Math.min(1, (hi + lo) / g.length * 1.5);
+    // level: straight verticals
+    var L = tilt ? Math.max(0, 1 - (Math.abs(tilt.roll) + Math.abs(tilt.pitch)) / 20) : 1;
+    return { score:(0.45 * D + 0.35 * S + 0.2 * B) * (0.5 + 0.5 * L), D:D, S:S, B:B };
+  }
+
+  $('analyze').onclick = async function(){
+    if (busy || !track) return;
+    askMotion();
+    busy = true; $('analyze').disabled = $('shoot').disabled = true;
+    $('ghost').classList.remove('on'); bestSmall = null; $('chipMatch').classList.add('hidden');
+    var gd = $('guide'); gd.className = 'guide on';
+    gd.textContent = 'لف بالجوال ببطء على المكان كله…';
+    var t0 = performance.now(), best = null, bar = $('scanbar');
+    while (performance.now() - t0 < SCAN_MS) {
+      await sleep(180);
+      var s = small(); if (!s) continue;
+      if (steady > 9) continue; // too blurry while moving fast
+      var r = frameScore(s);
+      if (!best || r.score > best.score) { best = r; best.g = s.g; best.img = grab(480).toDataURL('image/jpeg', .7); }
+      bar.style.width = Math.min(100, (performance.now() - t0) / SCAN_MS * 100) + '%';
+    }
+    bar.style.width = '0';
+    busy = false; $('analyze').disabled = $('shoot').disabled = false;
+    if (!best) { gd.textContent = 'ما قدرت أحلل، حاول تلف أبطأ.'; return; }
+    bestSmall = best.g;
+    $('ghost').src = best.img; $('ghost').classList.add('on');
+    $('bestImg').src = best.img;
+    var notes = [];
+    notes.push(best.B > .8 ? 'الإضاءة متوازنة' : 'فيها مناطق قوية الضوء أو الظل، الدمج بيصلحها');
+    notes.push(best.S > .8 ? 'المكان معبّي الكادر' : 'جرّب تبعد شوي أو تصور من الزاوية');
+    $('bestText').textContent = 'أفضل زاوية لقيتها. ' + notes.join('، ') + '. رجّع الجوال لها وثبّته.';
+    show('bestBox', true);
+  };
+
+  // ---------- Take photo ----------
   $('shoot').onclick = async function(){
     if (busy || !track) return;
-    busy = true; $('shoot').disabled = true;
+    if (!plan) describePlan();
+    var n = nShots(); if (plan.vals.length !== n) describePlan();
+    busy = true; $('shoot').disabled = $('analyze').disabled = true;
+    $('ghost').classList.remove('on'); $('guide').className = 'guide';
     var cnt = $('count'); cnt.classList.add('on');
     for (var i = TIMER; i > 0; i--) { cnt.textContent = ar(i); await sleep(1000); }
     cnt.classList.remove('on');
     var frames = [], th = $('thumbs'); th.innerHTML = ''; show('thumbs', true);
-    var badge = $('shotBadge'); badge.classList.add('on');
-    for (var k = 0; k < SHOTS; k++) {
-      badge.textContent = 'لقطة ' + ar(k + 1) + ' من ' + ar(SHOTS);
-      await applyLevel(plan.vals[k]);
-      await sleep(SETTLE_MS);
-      var c = grab(); frames.push(c);
-      var f = $('flash'); f.style.opacity = .6; setTimeout(function(){ f.style.opacity = 0; }, 120);
+    var moved = 0, gd = $('guide'); gd.className = 'guide on';
+    for (var k = 0; k < n; k++) {
+      gd.textContent = 'لقطة ' + ar(k + 1) + ' من ' + ar(n) + ' — لا تحرك الجوال';
+      await applyLevel(k);
+      await sleep(plan.mode === 'et' ? 650 : 1000);
+      if (steady > 3) moved++;
+      var c = grab(MAX_SIDE); frames.push(c);
+      var f = $('flash'); f.style.opacity = .5; setTimeout(function(){ f.style.opacity = 0; }, 120);
       var fig = document.createElement('figure'), im = document.createElement('img');
-      im.src = c.toDataURL('image/jpeg', .6); fig.appendChild(im);
-      var cap = document.createElement('div'); cap.textContent = k === 0 ? 'الأفتح' : (k === SHOTS - 1 ? 'الأغمق' : ar(k + 1)); fig.appendChild(cap);
+      im.src = c.toDataURL('image/jpeg', .5); fig.appendChild(im);
+      var cap = document.createElement('div'); var ev = plan.evs[k] || 0;
+      cap.textContent = Math.abs(ev) < 0.05 ? 'عادي' : fmtEv(ev); fig.appendChild(cap);
       th.appendChild(fig);
     }
-    badge.classList.remove('on');
+    gd.className = 'guide';
     await resetExposure();
-    busy = false; $('shoot').disabled = false;
-    runFusion(frames);
+    busy = false; $('shoot').disabled = $('analyze').disabled = false;
+    var warn = '';
+    var l0 = meanLum(frames[0]), l1 = meanLum(frames[frames.length - 1]);
+    if (plan.mode !== 'none' && l0 - l1 < 12) warn = 'تنبيه: جوالك ما غيّر الإضاءة فعلياً بين اللقطات، فالنتيجة بتكون قريبة من صورة عادية. جرّب Chrome، أو استخدم رفع الصور.';
+    if (moved >= 2) warn = (warn ? warn + ' ' : '') + 'الجوال تحرك أثناء التصوير، ممكن تطلع الصورة مغبشة. استخدم ترايبود.';
+    runFusion(frames, warn);
   };
 
   // ---------- upload ----------
   $('files').onchange = async function(ev){
     var list = Array.prototype.slice.call(ev.target.files || []);
     ev.target.value = '';
-    if (list.length < 2) { alert('اختر صورتين على الأقل (الأفضل ٣ إلى ٧).'); return; }
-    if (list.length > 9) list = list.slice(0, 9);
+    if (list.length < 2) { alert('اختر صورتين على الأقل (الأفضل ٣ إلى ٩).'); return; }
+    if (list.length > 11) list = list.slice(0, 11);
     var canvases = [];
     for (var i = 0; i < list.length; i++) canvases.push(await fileToCanvas(list[i]));
-    // ترتيب من الأفتح للأغمق
     canvases.sort(function(a, b){ return meanLum(b) - meanLum(a); });
-    runFusion(canvases);
+    runFusion(canvases, '');
   };
-
   function fileToCanvas(file){
     return new Promise(function(res, rej){
       var url = URL.createObjectURL(file), img = new Image();
@@ -272,13 +464,10 @@ footer a{color:var(--wine)}
   }
 
   // ---------- fusion ----------
-  function runFusion(canvases){
+  function runFusion(canvases, warn){
     var w = canvases[0].width, h = canvases[0].height;
     var imgs = canvases.map(function(c){
-      if (c.width !== w || c.height !== h) {
-        var t = document.createElement('canvas'); t.width = w; t.height = h;
-        t.getContext('2d').drawImage(c, 0, 0, w, h); c = t;
-      }
+      if (c.width !== w || c.height !== h) { var t = document.createElement('canvas'); t.width = w; t.height = h; t.getContext('2d').drawImage(c, 0, 0, w, h); c = t; }
       return c.getContext('2d').getImageData(0, 0, w, h).data;
     });
     show('resCard', false); show('workCard', true);
@@ -289,21 +478,21 @@ footer a{color:var(--wine)}
     worker.onmessage = function(e){
       var d = e.data;
       if (d.type === 'progress') $('barIn').style.width = Math.round(d.f * 100) + '%';
-      else if (d.type === 'error') { worker.terminate(); $('workTitle').textContent = 'صار خطأ في الدمج'; $('workNote').textContent = 'جرّب صور أصغر أو عدد أقل. (' + d.message + ')'; }
-      else if (d.type === 'done') { worker.terminate(); showResult(d.data, d.w, d.h, canvases); }
+      else if (d.type === 'error') { worker.terminate(); $('workTitle').textContent = 'صار خطأ في الدمج'; $('workNote').textContent = 'جرّب عدد صور أقل. (' + d.message + ')'; }
+      else if (d.type === 'done') { worker.terminate(); showResult(d.data, d.w, d.h, canvases, warn); }
     };
     worker.onerror = function(err){ $('workTitle').textContent = 'صار خطأ في الدمج'; $('workNote').textContent = String(err.message || err); };
     worker.postMessage({ imgs:imgs, w:w, h:h }, imgs.map(function(a){ return a.buffer; }));
   }
 
-  function showResult(data, w, h, canvases){
+  function showResult(data, w, h, canvases, warn){
     var c = document.createElement('canvas'); c.width = w; c.height = h;
     c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(data.buffer), w, h), 0, 0);
     c.toBlob(function(blob){
       resultBlob = blob;
       var url = URL.createObjectURL(blob);
-      $('resImg').src = url;
-      $('dl').href = url;
+      $('resImg').src = url; $('dl').href = url;
+      $('resWarn').textContent = warn || ''; show('resWarn', !!warn);
       var mid = canvases[Math.floor(canvases.length / 2)];
       $('compare').innerHTML = '';
       [['قبل (لقطة عادية)', mid.toDataURL('image/jpeg', .7)], ['بعد الدمج', url]].forEach(function(p){
@@ -318,14 +507,8 @@ footer a{color:var(--wine)}
     }, 'image/jpeg', 0.93);
   }
 
-  $('share').onclick = function(){
-    if (!resultBlob) return;
-    navigator.share({ files:[new File([resultBlob], 'bellavista-hdr.jpg', { type:'image/jpeg' })], title:'Bellavista HDR' }).catch(function(){});
-  };
-  $('again').onclick = function(){
-    show('resCard', false);
-    window.scrollTo({ top:0, behavior:'smooth' });
-  };
+  $('share').onclick = function(){ if (resultBlob) navigator.share({ files:[new File([resultBlob], 'bellavista-hdr.jpg', { type:'image/jpeg' })], title:'Bellavista HDR' }).catch(function(){}); };
+  $('again').onclick = function(){ show('resCard', false); window.scrollTo({ top:0, behavior:'smooth' }); };
 })();
 </script>
 </body>
