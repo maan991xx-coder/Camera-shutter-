@@ -141,6 +141,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
   <section class="card hidden result" id="resCard">
     <h2>الصورة النهائية</h2>
     <p class="status warn hidden" id="resWarn"></p>
+    <p class="status hidden" id="upState"></p>
     <img id="resImg" alt="الصورة النهائية بعد الدمج">
     <div class="compare" id="compare"></div>
     <div class="row" style="margin-bottom:10px">
@@ -148,6 +149,18 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
       <button class="btn gold hidden" id="share">مشاركة</button>
     </div>
     <button class="btn ghost" id="again">صورة جديدة</button>
+  </section>
+
+  <section class="card" id="driveCard">
+    <h2>حفظ تلقائي في Google Drive</h2>
+    <div id="driveState" class="status">غير مربوط</div>
+    <div id="driveForm">
+      <p class="small" style="margin:0 0 8px">الصق رابط الحفظ والرمز (مرة وحدة بس، ينحفظون في هذا الجوال).</p>
+      <input id="driveUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" dir="ltr" style="width:100%;font:inherit;font-size:14px;padding:10px;border-radius:10px;border:1px solid var(--line);margin-bottom:8px">
+      <input id="driveKey" type="text" placeholder="الرمز" dir="ltr" style="width:100%;font:inherit;font-size:14px;padding:10px;border-radius:10px;border:1px solid var(--line);margin-bottom:8px">
+    </div>
+    <label class="small" style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="driveRaw"> احفظ اللقطات الأصلية بعد (مو بس الصورة النهائية)</label>
+    <div class="row"><button class="btn ghost" id="driveSave">حفظ وتجربة الربط</button><button class="btn ghost hidden" id="driveEdit">تعديل</button></div>
   </section>
 
   <footer>Bellavista · 95599934 · 93584113</footer>
@@ -159,7 +172,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
   var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
   var MAX_SIDE = 2000, TIMER = 5, SCAN_MS = 8000;
-  var stream = null, track = null, plan = null, busy = false, resultBlob = null;
+  var stream = null, track = null, plan = null, busy = false, resultBlob = null, lastLabels = null;
   var tilt = null;            // {pitch, roll} in degrees, from the motion sensor
   var steady = 0, prevSmall = null, bestSmall = null, matchVal = 0;
 
@@ -429,6 +442,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
     var l0 = meanLum(frames[0]), l1 = meanLum(frames[frames.length - 1]);
     if (plan.mode !== 'none' && l0 - l1 < 12) warn = 'تنبيه: جوالك ما غيّر الإضاءة فعلياً بين اللقطات، فالنتيجة بتكون قريبة من صورة عادية. جرّب Chrome، أو استخدم رفع الصور.';
     if (moved >= 2) warn = (warn ? warn + ' ' : '') + 'الجوال تحرك أثناء التصوير، ممكن تطلع الصورة مغبشة. استخدم ترايبود.';
+    lastLabels = plan.evs.map(function(ev){ return Math.abs(ev) < 0.05 ? '0EV' : (ev > 0 ? '+' : '-') + Math.abs(Math.round(ev * 10) / 10) + 'EV'; });
     runFusion(frames, warn);
   };
 
@@ -441,6 +455,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
     var canvases = [];
     for (var i = 0; i < list.length; i++) canvases.push(await fileToCanvas(list[i]));
     canvases.sort(function(a, b){ return meanLum(b) - meanLum(a); });
+    lastLabels = null;
     runFusion(canvases, '');
   };
   function fileToCanvas(file){
@@ -505,7 +520,65 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
       show('share', canShare);
       show('workCard', false); show('resCard', true);
       $('resCard').scrollIntoView({ behavior:'smooth', block:'start' });
+      show('upState', false);
+      autoSave(blob, canvases, lastLabels);
     }, 'image/jpeg', 0.93);
+  }
+
+
+  // ---------- Google Drive auto-save (via the owner's Apps Script web app) ----------
+  var DRV = { url:'', key:'', raw:false };
+  function lsGet(k){ try { return localStorage.getItem(k) || ''; } catch(e) { return ''; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e) {} }
+  (function initDrive(){
+    var h = new URLSearchParams(location.hash.slice(1));
+    if (h.get('drive')) { lsSet('bv_drive_url', h.get('drive')); lsSet('bv_drive_key', h.get('key') || ''); history.replaceState(null, '', location.pathname + location.search); }
+    DRV.url = lsGet('bv_drive_url'); DRV.key = lsGet('bv_drive_key'); DRV.raw = lsGet('bv_drive_raw') === '1';
+    $('driveUrl').value = DRV.url; $('driveKey').value = DRV.key; $('driveRaw').checked = DRV.raw;
+    renderDrive(DRV.url ? 'مربوط ✓ الصور بتنحفظ تلقائياً في مجلد Drive' : 'غير مربوط', DRV.url ? 'ok' : '');
+  })();
+  function renderDrive(text, kind){
+    var s = $('driveState'); s.textContent = text; s.className = 'status' + (kind ? ' ' + kind : '');
+    var linked = !!DRV.url; show('driveForm', !linked); show('driveSave', !linked); show('driveEdit', linked);
+  }
+  $('driveRaw').onchange = function(){ DRV.raw = this.checked; lsSet('bv_drive_raw', DRV.raw ? '1' : '0'); };
+  $('driveEdit').onclick = function(){ show('driveForm', true); show('driveSave', true); show('driveEdit', false); };
+  $('driveSave').onclick = async function(){
+    var u = $('driveUrl').value.trim(), k = $('driveKey').value.trim();
+    if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)) { renderDrive('الرابط لازم يبدأ بـ https://script.google.com', 'warn'); show('driveForm', true); show('driveSave', true); return; }
+    renderDrive('جاري التجربة…', '');
+    try {
+      var r = await drivePost(u, { key:k, ping:true });
+      if (!r.ok) throw new Error(r.error || 'رفض');
+      DRV.url = u; DRV.key = k; lsSet('bv_drive_url', u); lsSet('bv_drive_key', k);
+      renderDrive('مربوط ✓ الصور بتنحفظ تلقائياً في مجلد Drive', 'ok');
+    } catch(e) { DRV.url = ''; renderDrive('ما اشتغل الربط: ' + (e.message || e) + '. تأكد من الرابط والرمز.', 'warn'); show('driveForm', true); show('driveSave', true); }
+  };
+  async function drivePost(url, obj){
+    var res = await fetch(url, { method:'POST', body:JSON.stringify(obj), redirect:'follow' }); // text/plain: no CORS preflight
+    return await res.json();
+  }
+  function blobToB64(blob){ return new Promise(function(r){ var fr = new FileReader(); fr.onload = function(){ r(String(fr.result).split(',')[1]); }; fr.readAsDataURL(blob); }); }
+  function canvasBlob(c){ return new Promise(function(r){ c.toBlob(r, 'image/jpeg', 0.92); }); }
+  function stamp(){ var d = new Date(), z = function(n){ return String(n).padStart(2, '0'); }; return d.getFullYear() + '-' + z(d.getMonth()+1) + '-' + z(d.getDate()) + '_' + z(d.getHours()) + '-' + z(d.getMinutes()) + '-' + z(d.getSeconds()); }
+  async function autoSave(finalBlob, canvases, labels){
+    if (!DRV.url) return;
+    var st = $('upState'), base = 'bellavista_' + stamp();
+    var jobs = [{ name: base + '_HDR.jpg', blob: finalBlob }];
+    if (DRV.raw) canvases.forEach(function(c, i){ jobs.push({ name: base + '_shot' + (i + 1) + (labels && labels[i] ? '_' + labels[i] : '') + '.jpg', canvas: c }); });
+    st.className = 'status'; show('upState', true);
+    for (var i = 0; i < jobs.length; i++) {
+      st.textContent = 'جاري الحفظ في Drive… (' + ar(i + 1) + ' من ' + ar(jobs.length) + ')';
+      try {
+        var b = jobs[i].blob || await canvasBlob(jobs[i].canvas);
+        var r = await drivePost(DRV.url, { key:DRV.key, name:jobs[i].name, mime:'image/jpeg', data: await blobToB64(b) });
+        if (!r.ok) throw new Error(r.error || 'رفض');
+      } catch(e) {
+        st.className = 'status warn'; st.textContent = 'ما انحفظت في Drive (' + (e.message || e) + '). الصورة موجودة هنا، تقدر تحفظها يدوي.';
+        return;
+      }
+    }
+    st.className = 'status ok'; st.textContent = 'انحفظت في Google Drive ✓' + (jobs.length > 1 ? ' (' + ar(jobs.length) + ' ملفات)' : '');
   }
 
   $('share').onclick = function(){ if (resultBlob) navigator.share({ files:[new File([resultBlob], 'bellavista-hdr.jpg', { type:'image/jpeg' })], title:'Bellavista HDR' }).catch(function(){}); };
